@@ -1,5 +1,5 @@
 # 10 · Perhitungan TOPSIS
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 7.3, 12.8, 13, 14.2, Lampiran A dan B. DESIGN.md 6.5, 6.6, 6.8, 6.9.
 
 ## 1. Tujuan

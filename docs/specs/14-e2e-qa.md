@@ -1,5 +1,5 @@
 # 14 · E2E Playwright, QA, dan README
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 0 (D12), 14.6, 15, Lampiran B. DESIGN.md 9. CLAUDE.md bagian Tes.
 
 ## 1. Tujuan

@@ -8,21 +8,21 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 
 | No | File | Modul | Prompt | Status |
 |----|------|-------|--------|--------|
-| 01 | `01-data-layer.md` | Schema Supabase, `src/api/*`, hooks data, pesan error | 3 | draft |
-| 02 | `02-calc-engine.md` | `ahp.js`, `topsis.js`, `judgement.js`, `format.js`, `workflow.js` + tes unit | 4 | draft |
-| 03 | `03-design-layout.md` | Token, komponen bersama, shell, sidebar, topbar, rute | 5 | draft |
-| 04 | `04-gating.md` | `useWorkflow`, `StageGate`, `LockedPanel`, menu terkunci | 6 | draft |
-| 05 | `05-sessions-preset.md` | Manajemen Session dan preset BPS | 7 | draft |
-| 06 | `06-criteria-alternatives.md` | Kriteria dan Alternatif | 8 | draft |
-| 07 | `07-assessment-matrix.md` | Matriks Penilaian, edit langsung di sel | 9 | draft |
-| 08 | `08-csv.md` | Template, ekspor, impor, pratinjau + tes unit | 10 | draft |
-| 09 | `09-formula-detail-ahp.md` | Glosarium, KaTeX, tooltip hover, modal klik, halaman AHP | 11 | draft |
-| 10 | `10-topsis.md` | Halaman TOPSIS Langkah 1 sampai 7 | 12 | draft |
-| 11 | `11-ranking.md` | Hasil Ranking | 13 | draft |
-| 12 | `12-dashboard.md` | Dashboard | 14 | draft |
-| 13 | `13-glossary-page.md` | Halaman Istilah (non-MVP) | 15 | draft |
-| 14 | `14-e2e-qa.md` | Playwright flow dan gating, QA, README | 16 | draft |
-| 15 | `15-deploy.md` | Deploy Vercel | 17 | draft |
+| 01 | `01-data-layer.md` | Schema Supabase, `src/api/*`, hooks data, pesan error | 3 | disetujui |
+| 02 | `02-calc-engine.md` | `ahp.js`, `topsis.js`, `judgement.js`, `format.js`, `workflow.js` + tes unit | 4 | disetujui |
+| 03 | `03-design-layout.md` | Token, komponen bersama, shell, sidebar, topbar, rute | 5 | disetujui |
+| 04 | `04-gating.md` | `useWorkflow`, `StageGate`, `LockedPanel`, menu terkunci | 6 | disetujui |
+| 05 | `05-sessions-preset.md` | Manajemen Session dan preset BPS | 7 | disetujui |
+| 06 | `06-criteria-alternatives.md` | Kriteria dan Alternatif | 8 | disetujui |
+| 07 | `07-assessment-matrix.md` | Matriks Penilaian, edit langsung di sel | 9 | disetujui |
+| 08 | `08-csv.md` | Template, ekspor, impor, pratinjau + tes unit | 10 | disetujui |
+| 09 | `09-formula-detail-ahp.md` | Glosarium, KaTeX, tooltip hover, modal klik, halaman AHP | 11 | disetujui |
+| 10 | `10-topsis.md` | Halaman TOPSIS Langkah 1 sampai 7 | 12 | disetujui |
+| 11 | `11-ranking.md` | Hasil Ranking | 13 | disetujui |
+| 12 | `12-dashboard.md` | Dashboard | 14 | disetujui |
+| 13 | `13-glossary-page.md` | Halaman Istilah (non-MVP) | 15 | disetujui |
+| 14 | `14-e2e-qa.md` | Playwright flow dan gating, QA, README | 16 | disetujui |
+| 15 | `15-deploy.md` | Deploy Vercel | 17 | disetujui |
 
 ## Keputusan yang sudah disepakati sebelum spec ditulis (Prompt 0 dan 1)
 - `.gitignore` tidak lagi mengabaikan `docs/`. `berkas/` tetap diabaikan.

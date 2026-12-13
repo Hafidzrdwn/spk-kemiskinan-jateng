@@ -1,5 +1,5 @@
 # 15 · Deploy Vercel
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 0 (D14), 4.1, 4.7, 15.
 
 ## 1. Tujuan

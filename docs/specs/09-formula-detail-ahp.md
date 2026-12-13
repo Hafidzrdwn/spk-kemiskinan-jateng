@@ -1,5 +1,5 @@
 # 09 · Detail Rumus dan Perhitungan AHP
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 7.2, 7.4, 7.7, 12.7, 13, 14.1, Lampiran A dan B. DESIGN.md 6.5, 6.8, 6.9, 10.
 
 ## 1. Tujuan

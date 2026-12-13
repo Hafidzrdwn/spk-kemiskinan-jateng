@@ -1,5 +1,5 @@
 # 11 · Hasil Ranking
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 12.9, 13, 14.2, 14.6 (data-testid). DESIGN.md 6.6, 7.4.
 
 ## 1. Tujuan

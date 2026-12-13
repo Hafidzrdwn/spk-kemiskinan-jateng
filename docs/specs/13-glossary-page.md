@@ -1,5 +1,5 @@
 # 13 · Halaman Istilah (non-MVP)
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 1 (F13), 12.10, Lampiran A. DESIGN.md 6.2, 6.11, 9.
 
 ## 1. Tujuan

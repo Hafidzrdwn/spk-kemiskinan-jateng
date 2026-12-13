@@ -1,5 +1,5 @@
 # 03 · Design System, Layout, dan Rute
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 3, 4.5, 10, 12.1, Lampiran B. DESIGN.md seluruhnya (terutama 2 sampai 6, 7.1, 8, 9, 10).
 
 ## 1. Tujuan

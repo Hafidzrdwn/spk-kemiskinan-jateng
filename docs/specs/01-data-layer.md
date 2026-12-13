@@ -1,5 +1,5 @@
 # 01 · Lapisan Data
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 0 (D2, D3, D4, D6, D7, D8, D9), 5, 6.2, 8. DESIGN.md tidak berlaku (tanpa UI).
 
 ## 1. Tujuan

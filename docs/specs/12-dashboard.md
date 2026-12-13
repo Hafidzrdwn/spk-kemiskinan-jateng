@@ -1,5 +1,5 @@
 # 12 · Dashboard
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 7.6 (`getSteps`), 12.2, 14.2, Lampiran B. DESIGN.md 6.2, 6.3, 6.11, 7.1 sampai 7.3, 11.
 
 ## 1. Tujuan

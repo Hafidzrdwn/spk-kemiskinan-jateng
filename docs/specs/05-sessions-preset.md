@@ -1,5 +1,5 @@
 # 05 · Manajemen Session dan Preset BPS
-Status: draft
+Status: disetujui
 Rujukan: tech spec bagian 0 (D3, D6), 6, 8.2, 8.3, 12.3, Lampiran B. DESIGN.md 6.2 sampai 6.4, 6.6, 6.11, 9.
 
 ## 1. Tujuan
