@@ -1,0 +1,74 @@
+# 14 · E2E Playwright, QA, dan README
+Status: draft
+Rujukan: tech spec bagian 0 (D12), 14.6, 15, Lampiran B. DESIGN.md 9. CLAUDE.md bagian Tes.
+
+## 1. Tujuan
+Alur demo dan aturan gating terbukti lewat browser yang berjalan sendiri langkah demi langkah, ditambah pemeriksaan akhir dan README.
+
+## 2. Ruang lingkup
+Masuk: `e2e/helpers.js`, `e2e/flow.spec.js`, `e2e/gating.spec.js`, QA menyeluruh, `README.md`.
+Tidak masuk: tes visual/snapshot pembanding, tes lintas browser selain Chromium, CI.
+
+## 3. File yang dibuat atau diubah
+`e2e/helpers.js`, `e2e/flow.spec.js`, `e2e/gating.spec.js`, `README.md`, perbaikan kecil hasil QA.
+
+## 4. Kontrak data dan fungsi
+- `playwright.config.js` sudah ada (Prompt 1), viewport 1440×900 di project chromium.
+- `snap(page, testName, label)` → simpan screenshot full page ke `e2e/screenshots/<testName>/<NN>-<label>.png`, `NN` dua digit bertambah otomatis per `testName`.
+- `cleanupE2eSessions()` → hapus semua session bernama berawalan `E2E ` lewat supabase-js memakai `process.env.VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (dimuat `dotenv`). Dipanggil `beforeAll` dan `afterAll`.
+- Locator berbasis role, label, atau teks. `data-testid` hanya: `ahp-cr`, `matrix-progress`, `cell-<kodeAlt>-<kodeKrit>`, `rank-row-<peringkat>`.
+
+## 5. Perilaku dan aturan
+
+### 5.1 `flow.spec.js` (screenshot setiap langkah)
+1. Hapus session aktif di `localStorage`, buka Dashboard → `EmptyState` tanpa session.
+2. Manajemen Session → buat `E2E Demo <timestamp>` dengan centang preset → diarahkan ke Dashboard.
+3. Dashboard: Peringkat 1 "Kab. Brebes".
+4. Kriteria: 5 baris, C5 berbadge Cost.
+5. Alternatif: 35 baris, cari "Pekalongan" tersisa 2.
+6. Matriks: `matrix-progress` "175 / 175 sel terisi".
+7. AHP: `ahp-cr` "0,0153", status Konsisten, klik bobot C3 → modal berisi "0,4162".
+8. TOPSIS Langkah 7: V Brebes "0,9787", hover menampilkan tooltip rumus, klik membuka modal.
+9. Ranking: `rank-row-1` Kab. Brebes, `rank-row-35` Kota Salatiga "0,0743".
+
+### 5.2 `gating.spec.js` (screenshot setiap langkah)
+1. Buat session kosong `E2E Gating <timestamp>`.
+2. Matriks Penilaian dan Perhitungan TOPSIS terkunci.
+3. Tambah 3 kriteria dan 2 alternatif lewat dialog.
+4. Isi 6 sel lewat edit langsung.
+5. Simpan AHP semua `1` → TOPSIS terbuka.
+6. Ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR.
+7. Kembalikan semua `1` → TOPSIS terbuka lagi.
+
+### 5.3 QA menyeluruh
+- Tidak ada fitur out of scope, kode mati, `console.log`, TODO, atau komentar yang tidak perlu.
+- Tidak ada `—` dan titik koma penghubung di teks UI (`src/**/*.jsx`, `src/lib/*.js`).
+- Semua angka berformat Indonesia. Tidak ada warna hex di luar `src/index.css`.
+- Tidak ada `tailwind.config.js` dan `postcss.config.js`.
+- Tes gagal → perbaiki kode aplikasi. Tes bertentangan dengan spec → laporkan dan tanyakan.
+
+### 5.4 README.md
+Deskripsi singkat, prasyarat (Node ≥ 22.12, akun Supabase), setup (`npm install`, salin `.env.example` ke `.env`, jalankan `supabase/schema.sql` di SQL Editor, `npm run dev`), perintah tes (`npm test`, `npx playwright install chromium`, `npm run test:e2e`), cara memuat preset, skrip demo (tech spec 15). Bahasa Indonesia, tanpa `—` dan titik koma penghubung.
+
+## 6. UI
+Tidak ada UI baru.
+
+## 7. Teks UI
+Tes memakai teks persis dari spec 03 sampai 13 dan Lampiran B.
+
+## 8. Acceptance criteria
+- AC-14-1 · Diberikan `.env` terisi dan schema sudah dijalankan, Ketika `npm run test:e2e`, Maka `flow.spec.js` dan `gating.spec.js` lulus di Chromium headed dengan slowMo 400.
+- AC-14-2 · Diberikan tes selesai, Ketika folder `e2e/screenshots/` dibuka, Maka ada screenshot setiap langkah per tes dengan nomor urut.
+- AC-14-3 · Diberikan tes selesai (lulus atau gagal), Ketika database dicek, Maka tidak tersisa session berawalan `E2E `.
+- AC-14-4 · Diberikan seluruh repo, Ketika `npm run lint && npm run format:check && npm run build && npm test` dijalankan, Maka semuanya lulus.
+- AC-14-5 · Diberikan checklist 5.3, Ketika QA selesai, Maka tidak ada temuan tersisa.
+- AC-14-6 · Diberikan README, Ketika diikuti dari repo bersih, Maka aplikasi bisa dijalankan dan preset bisa dimuat.
+
+## 9. Tes
+AC-14-1 sampai 14-3: `npm run test:e2e`. AC-14-4: perintah verifikasi standar. AC-14-5, 14-6: manual dan grep.
+
+## 10. Pertanyaan terbuka
+1. Langkah 1 `flow.spec.js`: setuju "Dashboard kosong" dicapai dengan menghapus `timbang.activeSessionId` dari `localStorage` (data session lain di database tidak disentuh)?
+
+## Riwayat perubahan
+- 2026-12-14 · Draft awal (Prompt 2).
