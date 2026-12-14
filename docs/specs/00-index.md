@@ -20,7 +20,7 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 | 10 | `10-topsis.md` | Halaman TOPSIS Langkah 1 sampai 7 | 12 | selesai |
 | 11 | `11-ranking.md` | Hasil Ranking | 13 | selesai |
 | 12 | `12-dashboard.md` | Dashboard | 14 | selesai |
-| 13 | `13-glossary-page.md` | Halaman Istilah (non-MVP) | 15 | disetujui |
+| 13 | `13-glossary-page.md` | Halaman Istilah (non-MVP) | 15 | selesai |
 | 14 | `14-e2e-qa.md` | Playwright flow dan gating, QA, README | 16 | disetujui |
 | 15 | `15-deploy.md` | Deploy Vercel | 17 | disetujui |
 

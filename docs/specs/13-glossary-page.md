@@ -1,5 +1,5 @@
 # 13 · Halaman Istilah (non-MVP)
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 1 (F13), 12.10, Lampiran A. DESIGN.md 6.2, 6.11, 9.
 
 ## 1. Tujuan
@@ -10,7 +10,7 @@ Masuk: `GlossaryPage`.
 Tidak masuk: menambah atau mengubah istilah lewat UI, istilah di luar Lampiran A. Dikerjakan paling akhir, setelah semua fitur MVP.
 
 ## 3. File yang dibuat atau diubah
-`src/pages/GlossaryPage.jsx`, `src/pages/glossary/TermItem.jsx` **(usulan)**.
+`src/pages/GlossaryPage.jsx`, `src/pages/glossary/TermItem.jsx`.
 
 ## 4. Kontrak data dan fungsi
 - Sumber: `GLOSSARY` dari `src/lib/glossary.js` (spec 09). Tidak ada data baru.
@@ -46,8 +46,8 @@ Tidak masuk: menambah atau mengubah istilah lewat UI, istilah di luar Lampiran A
 Semua AC manual (Prompt 15). Skrip demo langkah 9 memakai AC-13-2.
 
 ## 10. Pertanyaan terbuka
-1. Setuju pemetaan `page` per istilah di Bagian 4?
-2. Setuju pencarian juga mencakup teks arti (`long`)?
+Tidak ada. Kedua pertanyaan draft dijawab dengan usulan masing-masing (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 15: usulan dipakai apa adanya (pemetaan `page` yang sudah ada di `glossary.js`, pencarian mencakup `long`, teks cari, link, dan kosong, file `TermItem.jsx`). Judul halaman pada link diambil dari `findNavItem` di `src/lib/navigation.js` agar sama dengan judul di sidebar. Istilah ditampilkan sebagai kartu dalam grid 2 kolom di layar sedang ke atas.
