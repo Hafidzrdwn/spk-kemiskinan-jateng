@@ -54,6 +54,7 @@ describe('benchmark AHP BPS Jateng 2025', () => {
       TOLERANCE,
     )
     expectNear(ahp.weights, [0.062376, 0.261788, 0.416212, 0.16105, 0.098573], TOLERANCE)
+    expectNear(ahp.weightSum, 1, 1e-12)
     expectNear(
       ahp.weights.reduce((total, weight) => total + weight, 0),
       1,

@@ -36,8 +36,8 @@ Kind AHP (params `{ i }` atau `{ i, j }`, indeks position): `ahp.column_sum`, `a
 3. Langkah 2 sampai 5 dari data **tersimpan** (`useWorkflow().ahp`), hanya tampil jika perbandingan lengkap. Jika belum: `EmptyState` **(usulan)**.
    - **Langkah 2 · Jumlah setiap kolom**: matriks A (desimal) + baris Σ kolom.
    - **Langkah 3 · Normalisasi matriks**: ā + baris cek jumlah = 1 (`normalizedColumnSums`, spec 02 4.3).
-   - **Langkah 4 · Bobot prioritas (w)**: kolom Kriteria, Nama, Jumlah baris, n, Bobot w, Bobot % (`fmtPercent`), Urutan (`weightRanks`).
-   - **Langkah 5 · Uji konsistensi**: tabel (A·w)ᵢ, wᵢ, rasio, lalu kartu λ maks, CI, RI, CR dan `StatusPill lg`. Tidak konsisten → `Alert` danger.
+   - **Langkah 4 · Bobot prioritas (w)**: kolom Kriteria, Nama, Jumlah baris, n, Bobot w, Bobot % (`fmtPercent`), Urutan (`weightRanks`). Footer **Total** menampilkan `weightSum` (harus 1 dan 100%). Di bawah tabel tampil **Urutan bobot**, misalnya `C3 > C2 > C4 > C5 > C1`, dengan persen tiap kriteria. Bobot yang tampil sama dihubungkan dengan `=`.
+   - **Langkah 5 · Uji konsistensi**: tabel (A·w)ᵢ, wᵢ, rasio dengan footer **Rata-rata rasio** yang menampilkan λ maks (bisa diklik), lalu kartu λ maks, CI, RI, CR dan `StatusPill lg`. Tidak konsisten → `Alert` danger.
 4. Setiap langkah memakai `StepHeader`. Angka maksimal 4 desimal tanpa nol di belakang koma. Angka hasil dibungkus `InspectCell`. Header bersingkatan memakai `TermHeader`.
 5. Form disinkronkan ulang dari data tersimpan setelah simpan berhasil dan saat daftar kriteria berubah.
 6. `data-testid="ahp-cr"` pada angka CR.
@@ -81,3 +81,4 @@ Tidak ada. Ketiga pertanyaan draft dijawab dengan usulan masing-masing (lihat Ri
 - 2026-12-14 · Prompt 11: usulan dipakai apa adanya (singkatan dari glosarium dengan fallback `{kode} ({nama})`, `description` dari `long` glosarium, teks UI dan nama file). Langkah 2 sampai 5 ditaruh di `pages/ahp/AhpResultSteps.jsx`. Pencocokan singkatan memakai kesamaan nama (bukan awalan) agar tidak salah cocok. Modal RI menambahkan tabel RI n = 3 sampai 10 di bagian Arti. Tooltip rumus muncul setelah 300 ms, tooltip singkatan langsung.
 - 2026-12-14 · Perapian UI setelah review screenshot E2E: modal rumus dibatasi setinggi layar. Judul dan arti tetap di atas, isi bergulir di dalam modal, dan catatan pembulatan di bawah. Arti ditulis langsung di bawah judul. Kotak rumus lebih rapat. Hasil tampil sebagai dua kartu (Nilai tampil yang ditonjolkan dan Presisi penuh). Isi dan urutan bagian tidak berubah.
 - 2026-12-15 · Atas permintaan pengguna: `fmt` kini membulatkan ke maksimal 4 desimal dan membuang nol di belakang koma (`15,0000` → `15`, `15,0500` → `15,05`, `15,0578` tetap). Berlaku juga untuk `fmtPercent` dan `texNum`. Presisi penuh di modal tidak berubah. Tech spec 7.5 dan Bagian 13 diperbarui.
+- 2026-12-15 · Atas permintaan pengguna: Langkah 4 diberi footer Total (Σw = 1, 100%) dan baris Urutan bobot (`C3 > C2 > ...`). Langkah 5 diberi footer Rata-rata rasio = λ maks. Tabel TOPSIS tidak diubah karena total kolomnya tidak bermakna, kecuali cek Σr² di Langkah 3 yang sudah ada.

@@ -85,6 +85,7 @@ export function calculateAhp(matrix) {
     normalized,
     rowSums,
     weights,
+    weightSum: sum(weights),
     weightedSum,
     ratios,
     lambdaMax,

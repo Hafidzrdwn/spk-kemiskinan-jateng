@@ -708,8 +708,8 @@ Tampilan mengikuti `DESIGN.md`. Bagian ini mengatur **isi**. Semua teks UI berba
 - Hasil di bawah (dari data **tersimpan**, tampil jika perbandingan lengkap):
   - **Langkah 2 · Jumlah setiap kolom**: baris Σ kolom.
   - **Langkah 3 · Normalisasi matriks**: matriks ā + baris cek jumlah = 1.
-  - **Langkah 4 · Bobot prioritas (w)**: tabel Kriteria, Nama, Jumlah baris, n, Bobot w, Bobot %, Urutan.
-  - **Langkah 5 · Uji konsistensi**: tabel (A·w)ᵢ, wᵢ, rasio, lalu kartu λ maks, CI, RI, CR dan `StatusPill` besar: "Konsisten (CR ≤ 0,10)" atau "Tidak konsisten (CR > 0,10). Revisi penilaian di Langkah 1." disertai Alert penjelasan.
+  - **Langkah 4 · Bobot prioritas (w)**: tabel Kriteria, Nama, Jumlah baris, n, Bobot w, Bobot %, Urutan, dengan baris footer **Total** (Σw = 1 dan 100%, dari `weightSum`). Di bawah tabel tampil **Urutan bobot** berbentuk `C3 > C2 > C4 > C5 > C1` beserta persennya (tanda `=` bila bobot tampil sama).
+  - **Langkah 5 · Uji konsistensi**: tabel (A·w)ᵢ, wᵢ, rasio dengan footer **Rata-rata rasio** = λ maks, lalu kartu λ maks, CI, RI, CR dan `StatusPill` besar: "Konsisten (CR ≤ 0,10)" atau "Tidak konsisten (CR > 0,10). Revisi penilaian di Langkah 1." disertai Alert penjelasan.
 - Setiap langkah memakai `StepHeader` (nomor, judul, rumus ringkas KaTeX, satu kalimat arti) seperti baris Rumus dan Arti di Excel v3.
 
 ### 12.8 Perhitungan TOPSIS (urutan sama dengan sheet TOPSIS Excel v3)

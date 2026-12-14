@@ -25,7 +25,7 @@ Ekspor dan bentuk keluaran persis tech spec 7.2: `SAATY_VALUES`, `RANDOM_INDEX`,
 Halaman AHP/TOPSIS butuh angka yang bukan keluaran rujukan. Agar matematika tetap di `calc/`, keluaran **ditambah** properti berikut (properti lama tetap):
 | Fungsi | Properti tambahan | Dipakai di |
 |--------|-------------------|-----------|
-| `calculateAhp` | `normalizedColumnSums` (Σ kolom ā, cek = 1), `weightRanks` (urutan bobot, 1 = terbesar, seri oleh indeks) | AHP Langkah 3 dan 4 |
+| `calculateAhp` | `normalizedColumnSums` (Σ kolom ā, cek = 1), `weightSum` (Σw, cek = 1), `weightRanks` (urutan bobot, 1 = terbesar, seri oleh indeks) | AHP Langkah 3 dan 4 |
 | `calculateTopsis` | `normalizedSquareSums` (Σr² per kriteria, cek = 1), `distanceSum` (D+ + D−), `squaredDiffPlus` dan `squaredDiffMinus` (matriks m×n (yᵢⱼ − Aⱼ)²) | TOPSIS Langkah 3, 7, modal D+/D− |
 
 ### 4.4 `judgement.js`
@@ -115,3 +115,4 @@ Benchmark dibaca dari `src/data/bps_jateng_2025.json`. Toleransi tidak boleh dil
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-15 · Atas permintaan pengguna: `fmt` kini membulatkan ke maksimal 4 desimal dan membuang nol di belakang koma (`15,0000` → `15`, `15,0500` → `15,05`, `15,0578` tetap). Berlaku juga untuk `fmtPercent` dan `texNum`. Presisi penuh di modal tidak berubah. Tech spec 7.5 dan Bagian 13 diperbarui.
+- 2026-12-15 · `calculateAhp` menambah `weightSum` (Σw) untuk footer Total di AHP Langkah 4.

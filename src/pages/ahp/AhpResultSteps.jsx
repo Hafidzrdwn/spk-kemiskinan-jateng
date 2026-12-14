@@ -19,6 +19,9 @@ import { fmt, fmtPercent, fmtRaw } from '@/lib/format'
 
 const STICKY_CELL = 'sticky left-0 z-10 border-r bg-card'
 const NUMBER_CELL = 'num text-right'
+const FOOTER_ROW = 'bg-table-head hover:bg-table-head'
+const FOOTER_LABEL = `${STICKY_CELL} bg-table-head font-semibold text-ink`
+const FOOTER_NUMBER = `${NUMBER_CELL} font-semibold text-ink`
 
 function TableFrame({ children }) {
   return (
@@ -56,12 +59,10 @@ function CriteriaMatrix({ criteria, renderCell, footerLabel, renderFooter }) {
         ))}
       </TableBody>
       <TableFooter>
-        <TableRow className="bg-table-head hover:bg-table-head">
-          <TableCell className={`${STICKY_CELL} bg-table-head font-semibold text-ink`}>
-            {footerLabel}
-          </TableCell>
+        <TableRow className={FOOTER_ROW}>
+          <TableCell className={FOOTER_LABEL}>{footerLabel}</TableCell>
           {criteria.map((criterion, j) => (
-            <TableCell key={criterion.id} className={`${NUMBER_CELL} font-semibold text-ink`}>
+            <TableCell key={criterion.id} className={FOOTER_NUMBER}>
               {renderFooter(j)}
             </TableCell>
           ))}
@@ -121,6 +122,34 @@ function NormalizedStep({ ahp, criteria }) {
   )
 }
 
+function WeightOrder({ ahp, criteria }) {
+  const ordered = criteria
+    .map((criterion, i) => ({ criterion, weight: ahp.weights[i], rank: ahp.weightRanks[i] }))
+    .sort((a, b) => a.rank - b.rank)
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3 rounded-table border bg-brand-50/60 px-4 py-3">
+      <span className="mr-2 text-small font-medium text-muted-foreground">Urutan bobot</span>
+      {ordered.map(({ criterion, weight }, index) => {
+        const tied = index > 0 && fmt(weight) === fmt(ordered[index - 1].weight)
+        return (
+          <span key={criterion.id} className="flex items-center gap-2">
+            {index > 0 && (
+              <span aria-hidden="true" className="num font-semibold text-subtle">
+                {tied ? '=' : '>'}
+              </span>
+            )}
+            <span className="inline-flex items-baseline gap-1.5 rounded-full bg-card px-3 py-1 shadow-xs">
+              <span className="font-semibold text-brand-800">{criterion.code}</span>
+              <span className="num text-caption text-muted-foreground">{fmtPercent(weight)}</span>
+            </span>
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
 function WeightStep({ ahp, criteria }) {
   return (
     <SectionCard>
@@ -167,7 +196,19 @@ function WeightStep({ ahp, criteria }) {
             </TableRow>
           ))}
         </TableBody>
+        <TableFooter>
+          <TableRow className={FOOTER_ROW}>
+            <TableCell className={FOOTER_LABEL}>Total</TableCell>
+            <TableCell colSpan={3} className="text-caption font-normal text-muted-foreground">
+              Jumlah bobot harus 1 (100%)
+            </TableCell>
+            <TableCell className={FOOTER_NUMBER}>{fmt(ahp.weightSum)}</TableCell>
+            <TableCell className={FOOTER_NUMBER}>{fmtPercent(ahp.weightSum)}</TableCell>
+            <TableCell />
+          </TableRow>
+        </TableFooter>
       </TableFrame>
+      <WeightOrder ahp={ahp} criteria={criteria} />
     </SectionCard>
   )
 }
@@ -211,6 +252,19 @@ function ConsistencyTable({ ahp, criteria }) {
           </TableRow>
         ))}
       </TableBody>
+      <TableFooter>
+        <TableRow className={FOOTER_ROW}>
+          <TableCell className={FOOTER_LABEL}>Rata-rata rasio</TableCell>
+          <TableCell colSpan={2} className="text-caption font-normal text-muted-foreground">
+            Rata-rata kolom rasio adalah λ maks
+          </TableCell>
+          <TableCell className={FOOTER_NUMBER}>
+            <InspectCell kind="ahp.lambda_max" label="λ maks">
+              {fmt(ahp.lambdaMax)}
+            </InspectCell>
+          </TableCell>
+        </TableRow>
+      </TableFooter>
     </TableFrame>
   )
 }
