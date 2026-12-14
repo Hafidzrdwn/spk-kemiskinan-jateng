@@ -169,9 +169,9 @@ Container bg `panel`, radius pill, padding 4. Trigger tinggi 32, padding 14, tek
 Baris: lingkaran 28 px bg `brand-800` berisi nomor (putih, 13 bobot 600) · judul kartu · chip rumus KaTeX kecil (bg `panel`, radius pill, padding `4px 12px`). Di bawahnya satu kalimat arti (14, `muted`). Meniru baris "Rumus" dan "Arti" di Excel v3.
 
 ### 6.10 Navigasi sidebar
-- Header: lingkaran 36 px bg `brand-800` berisi ikon `Scale` putih + "Timbang" (18, bobot 700, `ink`) + caption "SPK AHP dan TOPSIS".
+- Header: logo Timbang 36 px (`public/favicon.svg`, timbangan putih di kotak gradien hero) + "Timbang" (18, bobot 700, `ink`) + caption "SPK AHP dan TOPSIS".
 - Label grup: gaya Label grup (Bagian 3).
-- Item: tinggi 40, radius 12, padding 12, gap 12, ikon 18 px, teks 14 `muted`. Hover: teks `ink`, bg putih 60%. **Aktif**: teks dan ikon `brand-700` bobot 600 + batang indikator 3 × 24 px `brand-600` radius kanan, menempel di tepi kiri sidebar.
+- Item: tinggi 40, radius 12, padding 12, gap 12, ikon 18 px, teks 14 `muted`. Hover: teks `ink`, bg putih 60%. **Aktif**: teks dan ikon `brand-700` bobot 600 + batang indikator 3 × 24 px `brand-600` radius kanan, menempel di tepi kiri sidebar. Hanya ada satu batang yang meluncur ke menu aktif (500 ms, easing pegas ringan).
 - Terkunci: opasitas 55% + ikon `Lock` 12 px di kanan. Tetap bisa diklik.
 
 ### 6.11 Halaman dan status kosong
@@ -216,7 +216,7 @@ Bar horizontal radius penuh, tinggi 20, label kategori `kode · nama` di kiri (1
 ## 8. Ikon dan Gerak
 
 - Ikon: `lucide-react`, ukuran 18 px (menu, kartu), 16 px (tombol), 12 px (chip), `strokeWidth` 1.75.
-- Transisi hover/fokus 150 ms `ease-out`. Dialog memakai animasi bawaan `tw-animate-css` (fade + zoom kecil). Hormati `prefers-reduced-motion`.
+- Transisi hover/fokus 150 ms `ease-out`. Pindah halaman: bagian halaman masuk bergantian (fade, naik 14 px, blur hilang, 480 ms, jeda 70 ms per bagian) dan posisi gulir kembali ke atas. Dialog memakai animasi bawaan `tw-animate-css` (fade + zoom kecil). Hormati `prefers-reduced-motion`.
 - Tanpa animasi dekoratif yang berulang.
 
 ---

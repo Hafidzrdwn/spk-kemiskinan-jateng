@@ -1,4 +1,5 @@
 import { Lock } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import {
   Sidebar,
@@ -22,12 +23,6 @@ function NavItem({ item, active, locked, onNavigate }) {
 
   return (
     <SidebarMenuItem>
-      {active && (
-        <span
-          aria-hidden="true"
-          className="absolute top-1/2 -left-3 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-600 group-data-[collapsible=icon]:-left-[18px]"
-        />
-      )}
       <SidebarMenuButton
         asChild
         isActive={active}
@@ -51,12 +46,45 @@ function NavItem({ item, active, locked, onNavigate }) {
   )
 }
 
+const INDICATOR_HEIGHT = 24
+
+// Satu batang indikator yang digeser ke menu aktif, agar perpindahannya meluncur halus.
+function useActiveIndicator(pathname, openMobile) {
+  const containerRef = useRef(null)
+  const indicatorRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const container = containerRef.current
+    const indicator = indicatorRef.current
+    if (!container || !indicator) return
+
+    function place() {
+      const active = container.querySelector('[aria-current="page"]')
+      indicator.style.opacity = active ? '1' : '0'
+      if (!active) return
+      const offset = active.getBoundingClientRect().top - container.getBoundingClientRect().top
+      const top = offset + container.scrollTop + (active.offsetHeight - INDICATOR_HEIGHT) / 2
+      indicator.style.transform = `translateY(${top}px)`
+      requestAnimationFrame(() => (indicator.dataset.ready = 'true'))
+    }
+
+    place()
+    const observer = new ResizeObserver(place)
+    observer.observe(container)
+    for (const child of container.children) observer.observe(child)
+    return () => observer.disconnect()
+  }, [pathname, openMobile])
+
+  return { containerRef, indicatorRef }
+}
+
 export function AppSidebar() {
   const { pathname } = useLocation()
-  const { setOpenMobile } = useSidebar()
+  const { openMobile, setOpenMobile } = useSidebar()
   const { isLoading, blockers } = useWorkflow()
   const closeMobile = () => setOpenMobile(false)
   const isLocked = (item) => Boolean(item.stage) && !isLoading && blockers[item.stage].length > 0
+  const { containerRef, indicatorRef } = useActiveIndicator(pathname, openMobile)
 
   return (
     <Sidebar
@@ -72,7 +100,12 @@ export function AppSidebar() {
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent className="[scrollbar-gutter:stable]">
+      <SidebarContent ref={containerRef} className="relative [scrollbar-gutter:stable]">
+        <span
+          ref={indicatorRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-10 h-6 w-[3px] rounded-r-full bg-brand-600 opacity-0 data-[ready=true]:transition-[transform,opacity] data-[ready=true]:duration-500 data-[ready=true]:ease-[cubic-bezier(0.34,1.36,0.64,1)] motion-reduce:transition-none!"
+        />
         {NAV_GROUPS.map((group) => (
           <SidebarGroup key={group.label} className="px-3 group-data-[collapsible=icon]:px-[18px]">
             <SidebarGroupLabel className="px-3 text-label font-semibold text-muted-foreground uppercase">
