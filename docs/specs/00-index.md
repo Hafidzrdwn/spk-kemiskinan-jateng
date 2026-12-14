@@ -8,7 +8,7 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 
 | No | File | Modul | Prompt | Status |
 |----|------|-------|--------|--------|
-| 01 | `01-data-layer.md` | Schema Supabase, `src/api/*`, hooks data, pesan error | 3 | disetujui |
+| 01 | `01-data-layer.md` | Schema Supabase, `src/api/*`, hooks data, pesan error | 3 | selesai |
 | 02 | `02-calc-engine.md` | `ahp.js`, `topsis.js`, `judgement.js`, `format.js`, `workflow.js` + tes unit | 4 | disetujui |
 | 03 | `03-design-layout.md` | Token, komponen bersama, shell, sidebar, topbar, rute | 5 | disetujui |
 | 04 | `04-gating.md` | `useWorkflow`, `StageGate`, `LockedPanel`, menu terkunci | 6 | disetujui |
