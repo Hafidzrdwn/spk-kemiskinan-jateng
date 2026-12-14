@@ -1,16 +1,77 @@
-# React + Vite
+# Timbang
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Timbang adalah aplikasi web Sistem Pendukung Keputusan (SPK) yang memakai AHP untuk menentukan bobot kriteria dan TOPSIS untuk memeringkat alternatif. Setiap angka hasil bisa diarahkan kursor untuk melihat rumus umumnya, lalu diklik untuk melihat substitusi angkanya.
 
-Currently, two official plugins are available:
+Studi kasus demo: prioritas penanganan kemiskinan 35 kabupaten/kota di Jawa Tengah tahun 2025 dengan data BPS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Final Project mata kuliah Sistem Pendukung Keputusan, Kelompok 2.
 
-## React Compiler
+## Teknologi
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19, Vite, Tailwind CSS v4, shadcn/ui, TanStack Query, Supabase, KaTeX, Recharts. Tes memakai Vitest dan Playwright.
 
-## Expanding the ESLint configuration
+## Prasyarat
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Node.js 22.12 atau lebih baru
+- Akun dan project Supabase
+
+## Setup
+
+1. Pasang dependensi.
+   ```
+   npm install
+   ```
+2. Salin `.env.example` menjadi `.env`, lalu isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dari Supabase Dashboard > Project Settings > API.
+3. Buka SQL Editor di Supabase, tempel isi `supabase/schema.sql`, lalu jalankan.
+4. Jalankan server lokal.
+   ```
+   npm run dev
+   ```
+   Aplikasi terbuka di http://localhost:5173.
+
+## Memuat data preset
+
+1. Buka **Manajemen Session**, klik **Buat session**.
+2. Isi nama session, centang **Langsung isi dengan data BPS Jateng 2025**, lalu klik **Simpan**.
+3. Session baru otomatis aktif jika sebelumnya belum ada session aktif. Jika sudah ada, klik **Aktifkan** di tabel session atau pilih session lewat menu di kanan atas.
+
+Preset berisi 5 kriteria, 35 alternatif, 175 nilai matriks, dan perbandingan AHP yang konsisten (CR 0,0153).
+
+## Perintah
+
+| Perintah | Fungsi |
+|----------|--------|
+| `npm run dev` | Server lokal |
+| `npm run build` | Build produksi |
+| `npm run lint` | Pemeriksaan ESLint |
+| `npm run format:check` | Pemeriksaan Prettier (`npm run format` untuk merapikan) |
+| `npm test` | Tes unit Vitest |
+| `npx playwright install chromium` | Memasang browser untuk tes E2E (sekali saja) |
+| `npm run test:e2e` | Tes E2E Playwright |
+
+Tes E2E membutuhkan `.env` yang terisi dan schema yang sudah dijalankan. Browser Chromium terbuka dan berjalan perlahan agar setiap langkah terlihat. Screenshot setiap langkah tersimpan di `e2e/screenshots/<nama-tes>/`. Session uji berawalan `E2E ` dihapus otomatis sebelum dan sesudah tes.
+
+## Skrip demo (sekitar 8 menit)
+
+1. **Manajemen Session**: buat `Demo Final` dengan centang data BPS Jateng 2025, lalu aktifkan (otomatis jika belum ada session aktif).
+2. **Dashboard**: progres 6 tahap selesai, Peringkat 1 Kab. Brebes, bobot kriteria.
+3. **Kriteria dan Alternatif**: 5 kriteria (4 benefit, 1 cost) dan 35 alternatif.
+4. **Matriks Penilaian**: `175 / 175 sel terisi`, tunjukkan ekspor CSV.
+5. **Perhitungan AHP**: Langkah 1 sampai 5, arti penilaian, arahkan kursor lalu klik bobot C3 dan CR (0,0153, konsisten).
+6. **Perhitungan TOPSIS**: Langkah 1 sampai 7, klik rᵢⱼ, yᵢⱼ, D+, dan V Kab. Brebes.
+7. **Hasil Ranking**: 5 teratas, 3 terbawah, dan grafik.
+8. **Gating**: ubah satu pasangan AHP menjadi tidak konsisten sehingga TOPSIS terkunci, lalu kembalikan sehingga terbuka lagi.
+9. **Istilah** (opsional): cari "D+".
+
+## Struktur singkat
+
+```
+src/lib/calc/    perhitungan AHP dan TOPSIS (fungsi murni)
+src/api/         akses Supabase
+src/hooks/       hooks data dan status alur
+src/pages/       halaman aplikasi
+supabase/        schema database
+tests/unit/      tes Vitest
+e2e/             tes Playwright
+docs/            tech spec, design system, dan spec per modul
+```

@@ -33,8 +33,6 @@ export function StepList({ steps }) {
         <li key={step.key}>
           <Link
             to={step.to}
-            data-testid={`step-${step.key}`}
-            data-state={stepState(step)}
             className={cn(
               'flex items-center gap-3 rounded-[10px] px-2 py-1.5 text-sm hover:bg-brand-50',
               step.current ? 'bg-brand-50 font-semibold text-ink' : 'text-body',

@@ -21,7 +21,7 @@ export function RankList({ title, items, tone, fallback }) {
   return (
     <SectionCard title={title} action={items && <SeeAllButton />}>
       {items ? (
-        <ol data-testid={`rank-list-${tone}`} className="divide-y">
+        <ol className="divide-y">
           {items.map((item) => (
             <li key={item.code} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
               <span

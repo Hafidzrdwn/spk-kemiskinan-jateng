@@ -59,7 +59,7 @@ function StatCards({ status, ahp, topsis, alternatives }) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-12">
-      <div className="xl:col-span-3" data-testid="dashboard-winner">
+      <div className="xl:col-span-3">
         <StatCard
           variant="hero"
           title="Peringkat 1"
@@ -84,7 +84,7 @@ function StatCards({ status, ahp, topsis, alternatives }) {
           to="/alternatives"
         />
       </div>
-      <div className="xl:col-span-3" data-testid="dashboard-cr">
+      <div className="xl:col-span-3">
         <StatCard
           title="Konsistensi AHP"
           value={ahp ? fmt(ahp.cr) : '-'}

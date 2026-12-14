@@ -19,6 +19,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['e2e/**/*.js', 'playwright.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['src/components/calc/InspectProvider.jsx'],
     rules: {
       'react-refresh/only-export-components': [

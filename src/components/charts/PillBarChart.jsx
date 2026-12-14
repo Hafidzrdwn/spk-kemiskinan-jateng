@@ -30,8 +30,6 @@ function PillBar({ code, weight, rank, maxWeight }) {
         <div
           role="img"
           aria-label={`${code} ${percent}`}
-          data-testid={`weight-bar-${code}`}
-          data-rank={rank}
           className={cn('absolute inset-x-[-1px] bottom-[-1px] rounded-full', barColor(rank))}
           style={{ height }}
         />

@@ -22,8 +22,8 @@ Tidak masuk: tes visual/snapshot pembanding, tes lintas browser selain Chromium,
 
 ### 5.1 `flow.spec.js` (screenshot setiap langkah)
 1. Hapus session aktif di `localStorage`, buka Dashboard → `EmptyState` tanpa session.
-2. Manajemen Session → buat `E2E Demo <timestamp>` dengan centang preset → diarahkan ke Dashboard.
-3. Dashboard: Peringkat 1 "Kab. Brebes".
+2. Manajemen Session → buat `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong).
+3. Buka Dashboard lewat sidebar: Peringkat 1 "Kab. Brebes".
 4. Kriteria: 5 baris, C5 berbadge Cost.
 5. Alternatif: 35 baris, cari "Pekalongan" tersisa 2.
 6. Matriks: `matrix-progress` "175 / 175 sel terisi".
@@ -34,7 +34,7 @@ Tidak masuk: tes visual/snapshot pembanding, tes lintas browser selain Chromium,
 ### 5.2 `gating.spec.js` (screenshot setiap langkah)
 1. Buat session kosong `E2E Gating <timestamp>`.
 2. Matriks Penilaian dan Perhitungan TOPSIS terkunci.
-3. Tambah 3 kriteria dan 2 alternatif lewat dialog.
+3. Tambah 3 kriteria dan 2 alternatif lewat baris input (tombol Tambah kriteria/alternatif).
 4. Isi 6 sel lewat edit langsung.
 5. Simpan AHP semua `1` → TOPSIS terbuka.
 6. Ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR.
@@ -68,7 +68,8 @@ Tes memakai teks persis dari spec 03 sampai 13 dan Lampiran B.
 AC-14-1 sampai 14-3: `npm run test:e2e`. AC-14-4: perintah verifikasi standar. AC-14-5, 14-6: manual dan grep.
 
 ## 10. Pertanyaan terbuka
-1. Langkah 1 `flow.spec.js`: setuju "Dashboard kosong" dicapai dengan menghapus `timbang.activeSessionId` dari `localStorage` (data session lain di database tidak disentuh)?
+Tidak ada. Pertanyaan draft dijawab dengan usulannya (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 16: Dashboard kosong dicapai dengan menghapus `timbang.activeSessionId` dari `localStorage`. Langkah 2 dan 3 `flow.spec.js` serta langkah 3 `gating.spec.js` diselaraskan dengan tech spec 14.6 (tetap di Manajemen Session lalu buka Dashboard lewat sidebar, tambah data lewat baris input, bukan dialog). `helpers.js` juga berisi `createSession` dan `e2eName` agar kedua tes tidak menduplikasi langkah membuat session. QA: atribut `data-testid` di luar empat id yang diizinkan dihapus dari Dashboard dan Istilah. ESLint memakai globals Node untuk `e2e/` dan `playwright.config.js`.

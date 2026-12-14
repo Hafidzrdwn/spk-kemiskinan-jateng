@@ -8,8 +8,6 @@ export function TermItem({ entry }) {
 
   return (
     <article
-      data-testid="glossary-term"
-      data-term={entry.term}
       className="flex flex-col gap-2 rounded-table border p-4"
     >
       <div>
