@@ -1,5 +1,5 @@
 # 09 · Detail Rumus dan Perhitungan AHP
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 7.2, 7.4, 7.7, 12.7, 13, 14.1, Lampiran A dan B. DESIGN.md 6.5, 6.8, 6.9, 10.
 
 ## 1. Tujuan
@@ -10,13 +10,14 @@ Masuk: `glossary.js`, komponen `calc/*`, `inspectors.js` (kind `ahp.*`, `texText
 Tidak masuk: kind `topsis.*` (spec 10), halaman Istilah (spec 13), analisis sensitivitas.
 
 ## 3. File yang dibuat atau diubah
-`src/lib/glossary.js`, `src/lib/inspectors.js`, `src/components/calc/{Latex,InspectProvider,InspectCell,InspectDialog,TermHeader}.jsx`, `src/pages/AhpPage.jsx`, `src/pages/ahp/{SaatyScaleCard,PairwiseForm,JudgementPanel}.jsx` **(usulan nama)**.
+`src/lib/glossary.js`, `src/lib/inspectors.js`, `src/components/calc/{Latex,InspectProvider,InspectCell,InspectDialog,TermHeader}.jsx`, `src/pages/AhpPage.jsx`, `src/pages/ahp/{SaatyScaleCard,PairwiseForm,JudgementPanel,AhpResultSteps}.jsx`. `src/components/ui/tooltip.jsx` mendapat prop `arrow` (default `true`) agar tooltip rumus bisa bergaya popover putih tanpa panah gelap.
 
 ## 4. Kontrak data dan fungsi
 | Nama | Kontrak |
 |------|---------|
 | `GLOSSARY` | array `{ term, name, short, long, formula, group, page }` berisi seluruh Lampiran A. `group` ∈ `Umum`, `Indikator`, `AHP`, `TOPSIS`. Nilai `page` mengikuti spec 13 Bagian 4 |
 | `findTerm(term)` | entri glosarium atau `undefined` |
+| `findIndicatorTerm(criterionName)` | singkatan grup `Indikator` yang namanya (tanpa akhiran "(Cn)") sama dengan nama kriteria, tidak peka huruf besar/kecil, atau `undefined` |
 | `Latex` | prop `latex`, `display` (bool). `katex.renderToString(latex, { displayMode, throwOnError: false })` dalam `useMemo` |
 | `InspectProvider` | prop `results = { ahp, topsis, criteria, alternatives }`, `children`. Menyimpan state dialog dan merender satu `InspectDialog` |
 | `InspectCell` | prop `kind`, `params`, `children` (angka terformat), `label` (untuk `aria-label` "Detail rumus {label}"). Hover 300 ms: tooltip rumus umum + "Klik untuk melihat substitusi angka". Klik: buka dialog |
@@ -73,9 +74,8 @@ Contoh tech spec memakai `C3 (P0)`, padahal tabel `criteria` tidak punya kolom s
 - AC-09-3, 09-4, 09-6, 09-8: manual (Prompt 11).
 
 ## 10. Pertanyaan terbuka
-1. Teks kriteria di panel Arti penilaian (5.2): setuju mencari singkatan dari glosarium dengan fallback `{kode} ({nama})`? Alternatifnya cukup `{kode}`, tetapi contoh tech spec tidak akan terpenuhi persis.
-2. Setuju `description` modal memakai `long` glosarium?
-3. Setuju teks UI dan nama file komponen bertanda usulan?
+Tidak ada. Ketiga pertanyaan draft dijawab dengan usulan masing-masing (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 11: usulan dipakai apa adanya (singkatan dari glosarium dengan fallback `{kode} ({nama})`, `description` dari `long` glosarium, teks UI dan nama file). Langkah 2 sampai 5 ditaruh di `pages/ahp/AhpResultSteps.jsx`. Pencocokan singkatan memakai kesamaan nama (bukan awalan) agar tidak salah cocok. Modal RI menambahkan tabel RI n = 3 sampai 10 di bagian Arti. Tooltip rumus muncul setelah 300 ms, tooltip singkatan langsung.

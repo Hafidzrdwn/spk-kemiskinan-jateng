@@ -19,6 +19,15 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/components/calc/InspectProvider.jsx'],
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        { allowConstantExport: true, allowExportNames: ['useInspect'] },
+      ],
+    },
+  },
+  {
     files: ['src/hooks/useActiveSession.jsx'],
     rules: {
       'react-refresh/only-export-components': [
