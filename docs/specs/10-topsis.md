@@ -1,5 +1,5 @@
 # 10 · Perhitungan TOPSIS
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 7.3, 12.8, 13, 14.2, Lampiran A dan B. DESIGN.md 6.5, 6.6, 6.8, 6.9.
 
 ## 1. Tujuan
@@ -10,10 +10,10 @@ Masuk: kind `topsis.*` di `inspectors.js`, `TopsisPage` dengan Tabs.
 Tidak masuk: ekspor hasil, perbandingan metode, sensitivitas, grafik (spec 11).
 
 ## 3. File yang dibuat atau diubah
-`src/lib/inspectors.js`, `src/pages/TopsisPage.jsx`, `src/pages/topsis/*` (satu komponen per langkah bila perlu).
+`src/lib/inspectors.js`, `src/lib/format.js` (`texRaw`, `texSci`), `src/hooks/useWorkflow.js` (mengembalikan `decisionMatrix`), `src/pages/TopsisPage.jsx`, `src/pages/topsis/{TopsisTables,TopsisSteps}.jsx`.
 
 ## 4. Kontrak data dan fungsi
-- Data: `useWorkflow()` → `topsis`, `ahp.weights`, `bundle`. Halaman dibungkus `InspectProvider`.
+- Data: `useWorkflow()` → `topsis`, `ahp.weights`, `bundle`, `decisionMatrix`. Halaman dibungkus `InspectProvider` dengan `results = { ahp, topsis, criteria, alternatives, x }` (`x` = `decisionMatrix`, dibutuhkan substitusi Σx² dan r).
 - Kind (params indeks position): `topsis.sum_squares {j}`, `topsis.divisor {j}`, `topsis.r {i,j}`, `topsis.y {i,j}`, `topsis.a_plus {j}`, `topsis.a_minus {j}`, `topsis.d_plus {i}`, `topsis.d_minus {i}`, `topsis.v {i}`. Rumus umum dan substitusi persis tabel tech spec 13.
 - Pemotongan suku: jika suku > 6, tampil 3 suku pertama, `\cdots`, suku terakhir (berlaku untuk Σx² dan A+/A−). Jumlah kriteria tampil penuh.
 - `a_plus`/`a_minus`: substitusi `\max`/`\min` sesuai jenis, plus nama pemilik nilai (`idealPositiveIndex`/`idealNegativeIndex`).
@@ -62,8 +62,8 @@ Tidak masuk: ekspor hasil, perbandingan metode, sensitivitas, grafik (spec 11).
 - AC-10-2 sampai 10-4, 10-6, 10-7: manual (Prompt 12).
 
 ## 10. Pertanyaan terbuka
-1. Setuju baris Langkah 6 dan 7 urut position (seperti Excel), bukan urut peringkat?
-2. Setuju teks arti langkah bertanda usulan?
+Tidak ada. Kedua pertanyaan draft dijawab dengan usulan masing-masing (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 12: usulan dipakai apa adanya (baris Langkah 6 dan 7 urut position, teks arti langkah). `useWorkflow` mengembalikan `decisionMatrix` agar inspektor tidak menyusun ulang X. Selisih kuadrat di modal D+/D− ditulis dalam notasi ilmiah (`texSci`) karena dengan 4 atau 6 desimal hampir semuanya tampil nol. Nilai X di modal memakai `texRaw` (format asli seperti Langkah 1). Modal A+/A− memotong daftar 35 nilai y dan menyebut pemilik nilai, modal V menyebut peringkat.

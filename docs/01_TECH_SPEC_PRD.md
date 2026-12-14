@@ -510,6 +510,8 @@ Tanpa tanda pisah panjang dan tanpa titik koma.
 | `fmtPercent(x, d = 2)` | x pecahan, tampil persen | `0.416212` → `41,62%` |
 | `fmtFull(x)` | presisi penuh untuk modal: `String(x)` dengan titik diganti koma | `0.9786572…` → `0,9786572…` |
 | `texNum(x, d = 4)` | untuk string LaTeX: hasil `fmt` dengan koma diganti `{,}`, nilai negatif dibungkus kurung | `0,9787` → `0{,}9787` |
+| `texRaw(x)` | untuk string LaTeX: hasil `fmtRaw` dengan koma diganti `{,}` (nilai asli X di modal TOPSIS) | `709785` → `709.785` |
+| `texSci(x, d = 4)` | untuk string LaTeX: notasi ilmiah `d` angka penting (selisih kuadrat D+/D− yang sangat kecil). Nol → `0` | `0.000008164` → `8{,}164\times10^{-6}` |
 | `parseInputNumber(text)` | untuk input sel. Trim. Kosong → `{ value: null }`. Hanya digit dan maksimal satu koma. Titik ditolak. Negatif ditolak | `'6,93'` → `{ value: 6.93 }`. `'709.785'` → `{ error: 'Gunakan koma untuk desimal dan tanpa pemisah ribuan.' }` |
 
 ### 7.6 `src/lib/workflow.js`
@@ -551,7 +553,7 @@ export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.m
 | `useActiveSession` (`ActiveSessionProvider` + hook) | `{ activeSessionId, setActiveSessionId, clearActiveSession }`, sinkron dengan `localStorage` key `timbang.activeSessionId`. Jika daftar session sudah dimuat dan id tidak ditemukan, otomatis dikosongkan |
 | `useSessions` | `useQuery({ queryKey: ['sessions'], queryFn: listSessions })` |
 | `useSessionBundle` | `useQuery({ queryKey: ['bundle', id], queryFn: () => fetchBundle(id), enabled: Boolean(id) })` |
-| `useWorkflow` | Menggabungkan session aktif, bundle, `calculateAhp`, `calculateTopsis`, `getStatus`, `getBlockers`, `getSteps` dengan `useMemo`. Mengembalikan `{ isLoading, session, bundle, ahp, topsis, status, blockers, steps }`. `topsis` null bila AHP belum konsisten atau matriks belum lengkap |
+| `useWorkflow` | Menggabungkan session aktif, bundle, `calculateAhp`, `calculateTopsis`, `getStatus`, `getBlockers`, `getSteps` dengan `useMemo`. Mengembalikan `{ isLoading, session, bundle, ahp, decisionMatrix, topsis, status, blockers, steps }` (`decisionMatrix` = X urut position, dipakai inspektor TOPSIS). `topsis` null bila AHP belum konsisten atau matriks belum lengkap |
 
 Mutasi memakai `useMutation` di halaman yang membutuhkan, lalu `invalidateQueries` untuk `['bundle', id]` dan, bila jumlah kriteria/alternatif berubah atau session diubah, `['sessions']`. Toast sukses/gagal memakai `sonner`.
 

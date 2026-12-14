@@ -45,6 +45,16 @@ export function texNum(x, d = 4) {
   return text.startsWith('-') ? `(${text})` : text
 }
 
+export function texRaw(x) {
+  return fmtRaw(x).replaceAll(',', '{,}')
+}
+
+export function texSci(x, digits = 4) {
+  if (x === 0) return '0'
+  const [mantissa, exponent] = x.toExponential(digits - 1).split('e')
+  return `${texNum(Number(mantissa), digits - 1)}\\times10^{${Number(exponent)}}`
+}
+
 export function parseInputNumber(text) {
   const trimmed = (text ?? '').trim()
   if (trimmed === '') return { value: null }

@@ -1,5 +1,15 @@
 import { describe, expect, test } from 'vitest'
-import { fmt, fmtDate, fmtFull, fmtPercent, fmtRaw, parseInputNumber, texNum } from '@/lib/format'
+import {
+  fmt,
+  fmtDate,
+  fmtFull,
+  fmtPercent,
+  fmtRaw,
+  parseInputNumber,
+  texNum,
+  texRaw,
+  texSci,
+} from '@/lib/format'
 
 describe('format tampilan', () => {
   test('fmt memakai 4 desimal dengan koma', () => {
@@ -18,11 +28,14 @@ describe('format tampilan', () => {
     expect(fmtRaw(6.93)).toBe('6,93')
   })
 
-  test('fmtPercent, fmtFull, dan texNum', () => {
+  test('fmtPercent, fmtFull, dan format LaTeX', () => {
     expect(fmtPercent(0.416212)).toBe('41,62%')
     expect(fmtFull(0.9786572)).toBe('0,9786572')
     expect(texNum(0.978657)).toBe('0{,}9787')
     expect(texNum(-0.5)).toBe('(-0{,}5000)')
+    expect(texRaw(709785.5)).toBe('709.785{,}5')
+    expect(texSci(0.000008164)).toBe('8{,}164\\times10^{-6}')
+    expect(texSci(0)).toBe('0')
   })
 })
 

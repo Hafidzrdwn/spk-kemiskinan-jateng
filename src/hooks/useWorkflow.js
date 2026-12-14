@@ -31,10 +31,10 @@ function computeAhp(bundle) {
   return matrix ? calculateAhp(matrix) : null
 }
 
-function computeTopsis(bundle, ahp, status) {
+function computeTopsis(decisionMatrix, criteria, ahp, status) {
   if (!ahp?.consistent || !status.matrixComplete || status.alternativesCount < 2) return null
-  const types = bundle.criteria.map((criterion) => criterion.type)
-  return calculateTopsis(toDecisionMatrix(bundle), ahp.weights, types)
+  const types = criteria.map((criterion) => criterion.type)
+  return calculateTopsis(decisionMatrix, ahp.weights, types)
 }
 
 export function useWorkflow() {
@@ -49,10 +49,11 @@ export function useWorkflow() {
   )
 
   const ahp = useMemo(() => (bundle ? computeAhp(bundle) : null), [bundle])
+  const decisionMatrix = useMemo(() => (bundle ? toDecisionMatrix(bundle) : null), [bundle])
   const status = useMemo(() => (bundle ? getStatus(bundle, ahp) : null), [bundle, ahp])
   const topsis = useMemo(
-    () => (bundle && status ? computeTopsis(bundle, ahp, status) : null),
-    [bundle, ahp, status],
+    () => (bundle && status ? computeTopsis(decisionMatrix, bundle.criteria, ahp, status) : null),
+    [bundle, decisionMatrix, ahp, status],
   )
   const blockers = useMemo(
     () => Object.fromEntries(STAGES.map((stage) => [stage, getBlockers(status, stage)])),
@@ -71,6 +72,7 @@ export function useWorkflow() {
     session,
     bundle: bundle ?? null,
     ahp,
+    decisionMatrix,
     topsis,
     status,
     blockers,
