@@ -1,4 +1,4 @@
-import { Scale } from 'lucide-react'
+import { Lock, Scale } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 import {
   Sidebar,
@@ -13,9 +13,11 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { SessionCard } from '@/components/layout/SessionCard'
+import { useWorkflow } from '@/hooks/useWorkflow'
 import { NAV_GROUPS } from '@/lib/navigation'
+import { cn } from '@/lib/utils'
 
-function NavItem({ item, active, onNavigate }) {
+function NavItem({ item, active, locked, onNavigate }) {
   const Icon = item.icon
 
   return (
@@ -30,11 +32,19 @@ function NavItem({ item, active, onNavigate }) {
         asChild
         isActive={active}
         tooltip={item.title}
-        className="h-10 gap-3 rounded-input px-3 text-sm text-muted-foreground transition-colors duration-150 hover:bg-white/60 hover:text-ink data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-brand-700 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-[11px]! [&>svg]:size-[18px]"
+        className={cn(
+          'h-10 gap-3 rounded-input px-3 text-sm text-muted-foreground transition-colors duration-150 hover:bg-white/60 hover:text-ink data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-brand-700 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-[11px]! [&>svg]:size-[18px]',
+          locked && 'opacity-55',
+        )}
       >
         <Link to={item.path} aria-current={active ? 'page' : undefined} onClick={onNavigate}>
           <Icon strokeWidth={1.75} />
           <span>{item.title}</span>
+          {locked && (
+            <span className="ml-auto flex shrink-0 group-data-[collapsible=icon]:hidden">
+              <Lock aria-label="terkunci" className="size-3" strokeWidth={1.75} />
+            </span>
+          )}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
@@ -44,7 +54,9 @@ function NavItem({ item, active, onNavigate }) {
 export function AppSidebar() {
   const { pathname } = useLocation()
   const { setOpenMobile } = useSidebar()
+  const { isLoading, blockers } = useWorkflow()
   const closeMobile = () => setOpenMobile(false)
+  const isLocked = (item) => Boolean(item.stage) && !isLoading && blockers[item.stage].length > 0
 
   return (
     <Sidebar
@@ -74,6 +86,7 @@ export function AppSidebar() {
                   key={item.path}
                   item={item}
                   active={pathname === item.path}
+                  locked={isLocked(item)}
                   onNavigate={closeMobile}
                 />
               ))}

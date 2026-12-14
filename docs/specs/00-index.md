@@ -11,7 +11,7 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 | 01 | `01-data-layer.md` | Schema Supabase, `src/api/*`, hooks data, pesan error | 3 | selesai |
 | 02 | `02-calc-engine.md` | `ahp.js`, `topsis.js`, `judgement.js`, `format.js`, `workflow.js` + tes unit | 4 | selesai |
 | 03 | `03-design-layout.md` | Token, komponen bersama, shell, sidebar, topbar, rute | 5 | selesai |
-| 04 | `04-gating.md` | `useWorkflow`, `StageGate`, `LockedPanel`, menu terkunci | 6 | disetujui |
+| 04 | `04-gating.md` | `useWorkflow`, `StageGate`, `LockedPanel`, menu terkunci | 6 | selesai |
 | 05 | `05-sessions-preset.md` | Manajemen Session dan preset BPS | 7 | disetujui |
 | 06 | `06-criteria-alternatives.md` | Kriteria dan Alternatif | 8 | disetujui |
 | 07 | `07-assessment-matrix.md` | Matriks Penilaian, edit langsung di sel | 9 | disetujui |

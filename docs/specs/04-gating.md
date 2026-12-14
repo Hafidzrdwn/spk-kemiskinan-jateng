@@ -1,5 +1,5 @@
 # 04 · Status Alur dan Gating
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 0 (D4, D10), 7.6, 8.3 (`useWorkflow`), 9, 10, Lampiran B. DESIGN.md 6.10, 6.11.
 
 ## 1. Tujuan
