@@ -1,5 +1,5 @@
 # 02 · Mesin Hitung dan Format Angka
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 0 (D5, D11), 7.1 sampai 7.6, 9.2, 14.1 sampai 14.5, Lampiran B.
 
 ## 1. Tujuan
