@@ -7,9 +7,7 @@ export function TermItem({ entry }) {
   const pageTitle = findNavItem(entry.page)?.title
 
   return (
-    <article
-      className="flex flex-col gap-2 rounded-table border p-4"
-    >
+    <article className="flex flex-col gap-2 rounded-table border p-4">
       <div>
         <h3 className="text-title font-semibold text-ink">{entry.term}</h3>
         <p className="text-small text-muted-foreground">{entry.name}</p>

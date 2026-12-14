@@ -112,10 +112,7 @@ export function HalfGauge({ steps }) {
           ))}
         </svg>
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
-          <span
-           
-            className="num text-display font-semibold text-ink"
-          >
+          <span className="num text-display font-semibold text-ink">
             {done}/{steps.length}
           </span>
           <span className="text-caption font-medium text-muted-foreground">tahap selesai</span>

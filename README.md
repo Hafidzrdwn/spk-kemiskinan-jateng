@@ -39,15 +39,15 @@ Preset berisi 5 kriteria, 35 alternatif, 175 nilai matriks, dan perbandingan AHP
 
 ## Perintah
 
-| Perintah | Fungsi |
-|----------|--------|
-| `npm run dev` | Server lokal |
-| `npm run build` | Build produksi |
-| `npm run lint` | Pemeriksaan ESLint |
-| `npm run format:check` | Pemeriksaan Prettier (`npm run format` untuk merapikan) |
-| `npm test` | Tes unit Vitest |
-| `npx playwright install chromium` | Memasang browser untuk tes E2E (sekali saja) |
-| `npm run test:e2e` | Tes E2E Playwright |
+| Perintah                          | Fungsi                                                  |
+| --------------------------------- | ------------------------------------------------------- |
+| `npm run dev`                     | Server lokal                                            |
+| `npm run build`                   | Build produksi                                          |
+| `npm run lint`                    | Pemeriksaan ESLint                                      |
+| `npm run format:check`            | Pemeriksaan Prettier (`npm run format` untuk merapikan) |
+| `npm test`                        | Tes unit Vitest                                         |
+| `npx playwright install chromium` | Memasang browser untuk tes E2E (sekali saja)            |
+| `npm run test:e2e`                | Tes E2E Playwright                                      |
 
 Tes E2E membutuhkan `.env` yang terisi dan schema yang sudah dijalankan. Browser Chromium terbuka dan berjalan perlahan agar setiap langkah terlihat. Screenshot setiap langkah tersimpan di `e2e/screenshots/<nama-tes>/`. Session uji berawalan `E2E ` dihapus otomatis sebelum dan sesudah tes.
 
