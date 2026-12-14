@@ -1,5 +1,5 @@
 # 07 · Matriks Penilaian
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 7.5 (`fmtRaw`, `parseInputNumber`), 8.2 (`saveCell`), 9.4, 12.6, 14.6 (data-testid), Lampiran B. DESIGN.md 6.6, 6.7, 6.11.
 
 ## 1. Tujuan
