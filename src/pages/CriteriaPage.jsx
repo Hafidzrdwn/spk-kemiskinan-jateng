@@ -1,8 +1,15 @@
 import { useMutation } from '@tanstack/react-query'
 import { Plus } from 'lucide-react'
 import { toast } from 'sonner'
-import { createCriteriaMany, deleteCriteriaMany, updateCriterion } from '@/api/criteria'
+import {
+  createCriteriaMany,
+  deleteCriteriaMany,
+  updateCriterion,
+  upsertCriteria,
+} from '@/api/criteria'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { ItemCsvActions } from '@/components/common/ItemCsvActions'
+import { TypeBadge } from '@/components/common/TypeBadge'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SectionCard } from '@/components/common/SectionCard'
 import { SelectionBar } from '@/components/common/SelectionBar'
@@ -16,10 +23,18 @@ import { useDraftRows } from '@/hooks/useDraftRows'
 import { useRefreshSession } from '@/hooks/useRefreshSession'
 import { useRowSelection } from '@/hooks/useRowSelection'
 import { useWorkflow } from '@/hooks/useWorkflow'
+import { buildCriteriaCsv, parseCriteriaCsv } from '@/lib/csv'
 import { fmtRaw } from '@/lib/format'
 import { nextCode, nextPosition } from '@/lib/utils'
 import { MAX_CRITERIA, draftErrors } from '@/lib/validation'
 import { CriteriaTable } from '@/pages/criteria/CriteriaTable'
+
+const CSV_FIELDS = [
+  { key: 'name', label: 'Nama' },
+  { key: 'unit', label: 'Satuan' },
+  { key: 'type', label: 'Jenis', format: (type) => <TypeBadge type={type} /> },
+  { key: 'description', label: 'Deskripsi' },
+]
 
 function useCriterionMutations() {
   const { activeSessionId } = useActiveSession()
@@ -52,7 +67,7 @@ function deleteTitle(targets) {
 
 export function CriteriaPage() {
   useDocumentTitle('Kriteria')
-  const { bundle, status } = useWorkflow()
+  const { bundle, status, session } = useWorkflow()
   const mutations = useCriterionMutations()
   const deleteDialog = useDialogTarget()
 
@@ -113,6 +128,15 @@ export function CriteriaPage() {
                 <Plus />
                 Tambah kriteria
               </Button>
+              <ItemCsvActions
+                itemLabel="kriteria"
+                sessionName={session?.name ?? ''}
+                items={criteria}
+                fields={CSV_FIELDS}
+                parse={parseCriteriaCsv}
+                build={buildCriteriaCsv}
+                upsert={upsertCriteria}
+              />
             </>
           )
         }

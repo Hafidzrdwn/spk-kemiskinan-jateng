@@ -56,7 +56,7 @@ Satu rute layout `AppLayout` (memakai `<Outlet />`) berisi rute tech spec 10. `/
 - Shell: canvas padding 16, shell putih radius 28 padding 12 gap 12, tinggi `min-h-[calc(100dvh-32px)]`, sidebar sticky, area konten scroll sendiri (DESIGN 5).
 - Sidebar memakai shadcn `Sidebar` `collapsible="icon"`, lebar 248 px dan 76 px. Saat collapsed hanya ikon dengan tooltip nama menu. Di bawah 1024 px menjadi off-canvas (Sheet): `use-mobile.js` diubah ke query `(max-width: 1023px)`.
 - Item aktif: teks dan ikon `brand-700` bobot 600 + batang 3 × 24 px `brand-600` di tepi kiri.
-- Topbar: tombol collapse (`SidebarTrigger`), breadcrumb `Grup / Judul halaman` dari `navigation.js`, chip session aktif di kanan. **(usulan)** chip hanya tampil jika ada session aktif.
+- Topbar: tombol collapse (`SidebarTrigger`), breadcrumb `Grup / Judul halaman` dari `navigation.js`, chip session aktif di kanan yang sekaligus pemicu dropdown "Ganti session" (tambahan 2026-12-14): daftar semua session (nama + "{n} kriteria · {m} alternatif", centang pada yang aktif, scroll jika panjang) dan item "Kelola session" ke `/sessions`. Memilih session memanggil `setActiveSessionId`, toast "Session {nama} sekarang aktif.", dan pengguna tetap di halaman yang sama (data halaman memuat ulang dengan skeleton). Tanpa session aktif chip bertuliskan "Pilih session". Chip disembunyikan hanya jika belum ada session sama sekali.
 - `SessionCard` (sidebar bawah): label "Session aktif", nama session (maks 2 baris), tombol "Ganti session" ke `/sessions`. Tanpa session: "Belum ada session aktif" + tombol "Pilih session". Collapsed: ikon `Layers` dengan tooltip nama session.
 - `TooltipProvider` membungkus `AppLayout`. `Toaster` memakai `theme="light"` tetap, `next-themes` dilepas dari `sonner.jsx` dan dependensi **(usulan)**.
 - Komponen tidak berisi warna hex. Ikon `lucide-react` `strokeWidth` 1.75. Transisi 150 ms, hormati `prefers-reduced-motion`.
@@ -91,9 +91,10 @@ Sidebar: "Timbang", "SPK AHP dan TOPSIS", label grup "MENU", "PERHITUNGAN", "LAI
 - AC-03-6 · Diberikan session aktif, Ketika halaman tampil, Maka `SessionCard` dan chip topbar menampilkan nama session. Tanpa session tampil "Belum ada session aktif" dan tombol "Pilih session".
 - AC-03-7 · Diberikan seluruh `src/**/*.jsx` selain `src/components/ui`, Ketika dicari pola warna hex, Maka tidak ada hasil.
 - AC-03-8 · Diberikan tombol varian `default`, `outline`, `ghost`, `destructive`, `icon-circle`, `sm`, Ketika dirender, Maka gaya sesuai DESIGN 6.1.
+- AC-03-9 · Diberikan dua session dan pengguna di halaman Kriteria, Ketika session lain dipilih dari dropdown chip topbar, Maka session aktif berganti, halaman tetap Kriteria, dan tabel menampilkan data session baru.
 
 ## 9. Tes
-Semua AC dicek manual di browser (Prompt 5). AC-03-7 dicek dengan grep. AC-03-4 dan AC-03-5 ikut terlewati di E2E `flow.spec.js`.
+Semua AC dicek manual di browser (Prompt 5). AC-03-7 dicek dengan grep. AC-03-4 dan AC-03-5 ikut terlewati di E2E `flow.spec.js`. AC-03-9 dicek di browser bersama Prompt 10.
 
 ## 10. Pertanyaan terbuka
 1. Setuju menambah `src/lib/navigation.js` (tidak ada di struktur tech spec 3) agar menu tidak ditulis dua kali?
@@ -104,3 +105,4 @@ Semua AC dicek manual di browser (Prompt 5). AC-03-7 dicek dengan grep. AC-03-4 
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Atas permintaan pengguna: chip session di topbar menjadi dropdown untuk mengganti session dari halaman mana pun. Chip tampil "Pilih session" saat belum ada session aktif. AC-03-9 ditambah.

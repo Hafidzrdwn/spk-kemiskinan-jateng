@@ -15,7 +15,7 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 | 05 | `05-sessions-preset.md` | Manajemen Session dan preset BPS | 7 | selesai |
 | 06 | `06-criteria-alternatives.md` | Kriteria dan Alternatif | 8 | selesai |
 | 07 | `07-assessment-matrix.md` | Matriks Penilaian, edit langsung di sel | 9 | selesai |
-| 08 | `08-csv.md` | Template, ekspor, impor, pratinjau + tes unit | 10 | disetujui |
+| 08 | `08-csv.md` | CSV matriks, kriteria, alternatif: template, ekspor, impor, pratinjau + tes unit | 10 | selesai |
 | 09 | `09-formula-detail-ahp.md` | Glosarium, KaTeX, tooltip hover, modal klik, halaman AHP | 11 | disetujui |
 | 10 | `10-topsis.md` | Halaman TOPSIS Langkah 1 sampai 7 | 12 | disetujui |
 | 11 | `11-ranking.md` | Hasil Ranking | 13 | disetujui |

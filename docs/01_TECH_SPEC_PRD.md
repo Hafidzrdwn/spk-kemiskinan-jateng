@@ -141,7 +141,7 @@ src/
   index.css                  Tailwind v4 + token DESIGN.md
   data/bps_jateng_2025.json  salinan persis dari docs/data
   lib/
-    supabase.js  utils.js (cn, nextCode, nextPosition)  validation.js  format.js  csv.js
+    supabase.js  utils.js (cn, nextCode, nextPosition)  validation.js  format.js  csv.js  download.js
     workflow.js  inspectors.js  glossary.js  judgement.js
     calc/ahp.js  calc/topsis.js
   api/
@@ -154,7 +154,7 @@ src/
     layout/   AppLayout.jsx  AppSidebar.jsx  Topbar.jsx  SessionCard.jsx
     common/   PageHeader.jsx  EmptyState.jsx  StatCard.jsx  StatusPill.jsx  ConfirmDialog.jsx  SearchInput.jsx  SectionCard.jsx  StepHeader.jsx
               FormField.jsx  FormDialogBody.jsx  TruncatedText.jsx  TypeBadge.jsx  IconAction.jsx  InlineEditCell.jsx
-              SelectionBar.jsx  DraftRows.jsx  LoadingButton.jsx
+              SelectionBar.jsx  DraftRows.jsx  LoadingButton.jsx  CsvImportDialog.jsx
     gate/     StageGate.jsx  LockedPanel.jsx
     calc/     Latex.jsx  InspectProvider.jsx  InspectCell.jsx  InspectDialog.jsx  TermHeader.jsx
     charts/   PillBarChart.jsx  HalfGauge.jsx  RankBarChart.jsx
@@ -537,8 +537,8 @@ export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.m
 | `errors.js` | `toUserMessage(error)`: `23505` → "Kode atau nama sudah dipakai di session ini.", `23514` → "Data tidak memenuhi aturan isian.", kegagalan jaringan → "Gagal terhubung ke database. Periksa koneksi internet lalu coba lagi.", lainnya → "Terjadi kesalahan. Coba lagi." |
 | `sessions.js` | `listSessions()` memakai `select('id, name, description, created_at, criteria(count), alternatives(count)')` urut `created_at` menurun. `createSession(input)`, `updateSession(id, input)`, `deleteSession(id)` |
 | `bundle.js` | `fetchBundle(sessionId)` → `{ criteria, alternatives, assessments, comparisons }` dari 4 query paralel, kriteria dan alternatif urut `position` lalu `id` |
-| `criteria.js` | `createCriteriaMany(sessionId, inputs, startPosition)` (satu insert untuk satu atau banyak baris), `updateCriterion(id, patch)` (hanya kolom yang dikirim), `deleteCriteriaMany(ids)` (`.in('id', ids)`) |
-| `alternatives.js` | `createAlternativesMany(sessionId, inputs, startPosition)`, `updateAlternative(id, patch)`, `deleteAlternativesMany(ids)` |
+| `criteria.js` | `createCriteriaMany(sessionId, inputs, startPosition)` (satu insert untuk satu atau banyak baris), `updateCriterion(id, patch)` (hanya kolom yang dikirim), `upsertCriteria(sessionId, rows)` (impor CSV, `onConflict: 'session_id,code'`), `deleteCriteriaMany(ids)` (`.in('id', ids)`) |
+| `alternatives.js` | `createAlternativesMany(sessionId, inputs, startPosition)`, `updateAlternative(id, patch)`, `upsertAlternatives(sessionId, rows)`, `deleteAlternativesMany(ids)` |
 | `assessments.js` | `saveCell({ sessionId, alternativeId, criterionId, value })` (value null → hapus baris, selain itu upsert `onConflict: 'alternative_id,criterion_id'`), `upsertCells(rows)` |
 | `comparisons.js` | `saveComparisons(sessionId, items)`: upsert `onConflict: 'row_criterion_id,col_criterion_id'` untuk seluruh pasangan |
 | `preset.js` | `validateDataset(dataset)`, `loadPreset(sessionId, dataset)` (Bagian 6.2) |
@@ -660,7 +660,7 @@ Tampilan mengikuti `DESIGN.md`. Bagian ini mengatur **isi**. Semua teks UI berba
   - **Lainnya**: Istilah (`BookOpen`)
 - Item aktif: teks dan ikon hijau + indikator batang di tepi kiri. Saat collapsed hanya ikon, tooltip nama menu.
 - **Kartu Session Aktif** di bagian bawah sidebar (kartu gelap seperti kartu "Download our Mobile App" di referensi): label "Session aktif", nama session, tombol "Ganti session". Tanpa session: "Belum ada session aktif" + tombol "Pilih session". Collapsed: ikon `Layers` dengan tooltip.
-- **Topbar**: tombol collapse sidebar, judul halaman, chip nama session aktif di kanan.
+- **Topbar**: tombol collapse sidebar, judul halaman, chip nama session aktif di kanan yang membuka dropdown untuk mengganti session tanpa pindah halaman (spec 03).
 - **Footer** konten: `© 2026 Kelompok 2 SPK · Timbang, aplikasi SPK AHP dan TOPSIS`.
 
 ### 12.2 Dashboard

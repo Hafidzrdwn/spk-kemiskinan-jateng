@@ -105,7 +105,7 @@ Font: **Plus Jakarta Sans Variable** (`@fontsource-variable/plus-jakarta-sans`),
 ```
 - Shell setinggi viewport (`min-h-[calc(100dvh-32px)]`). Sidebar sticky. Area konten scroll sendiri.
 - **Sidebar** 248 px (expanded), 76 px (collapsed). Di bawah 1024 px sidebar menjadi off-canvas (Sheet shadcn).
-- **Topbar**: kartu putih radius 20, tinggi 64, padding horizontal 16. Kiri: tombol collapse + breadcrumb kecil (`Perhitungan / Perhitungan TOPSIS`). Kanan: chip session aktif (ikon `Layers` + nama, radius pill, border `border-strong`).
+- **Topbar**: kartu putih radius 20, tinggi 64, padding horizontal 16. Kiri: tombol collapse + breadcrumb kecil (`Perhitungan / Perhitungan TOPSIS`). Kanan: chip session aktif (ikon `Layers` + nama + `ChevronDown` 14 px, radius pill, border `border-strong`, hover bg `brand-50`) yang membuka dropdown (6.12) lebar 300: label "Ganti session" (caption `muted`), item session dua baris (nama 14 bobot 500, "{n} kriteria · {m} alternatif" caption `muted`, ikon `Check` `brand-700` di kanan untuk yang aktif), maks tinggi 320 dengan scroll, pemisah, item "Kelola session" (ikon `Settings2`).
 - **Konten**: lebar fluid, padding 24. Grid 12 kolom untuk dashboard (gap 16).
 
 ---

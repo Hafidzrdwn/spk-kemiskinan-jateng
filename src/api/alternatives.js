@@ -27,3 +27,15 @@ export async function deleteAlternativesMany(ids) {
   const { error } = await supabase.from('alternatives').delete().in('id', ids)
   throwIfError(error)
 }
+
+export async function upsertAlternatives(sessionId, records) {
+  const rows = records.map(({ position, ...input }) => ({
+    ...cleanRow(input),
+    session_id: sessionId,
+    position,
+  }))
+  const { error } = await supabase
+    .from('alternatives')
+    .upsert(rows, { onConflict: 'session_id,code' })
+  throwIfError(error)
+}

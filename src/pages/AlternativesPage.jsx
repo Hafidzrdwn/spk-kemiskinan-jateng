@@ -6,8 +6,10 @@ import {
   createAlternativesMany,
   deleteAlternativesMany,
   updateAlternative,
+  upsertAlternatives,
 } from '@/api/alternatives'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { ItemCsvActions } from '@/components/common/ItemCsvActions'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SearchInput } from '@/components/common/SearchInput'
 import { SectionCard } from '@/components/common/SectionCard'
@@ -22,10 +24,16 @@ import { useDraftRows } from '@/hooks/useDraftRows'
 import { useRefreshSession } from '@/hooks/useRefreshSession'
 import { useRowSelection } from '@/hooks/useRowSelection'
 import { useWorkflow } from '@/hooks/useWorkflow'
+import { buildAlternativesCsv, parseAlternativesCsv } from '@/lib/csv'
 import { fmtRaw } from '@/lib/format'
 import { nextCode, nextPosition } from '@/lib/utils'
 import { draftErrors } from '@/lib/validation'
 import { AlternativesTable } from '@/pages/alternatives/AlternativesTable'
+
+const CSV_FIELDS = [
+  { key: 'name', label: 'Nama' },
+  { key: 'description', label: 'Deskripsi' },
+]
 
 function useAlternativeMutations() {
   const { activeSessionId } = useActiveSession()
@@ -71,7 +79,7 @@ function deletedMessage(count) {
 
 export function AlternativesPage() {
   useDocumentTitle('Alternatif')
-  const { bundle } = useWorkflow()
+  const { bundle, session } = useWorkflow()
   const mutations = useAlternativeMutations()
   const [query, setQuery] = useState('')
   const deleteDialog = useDialogTarget()
@@ -120,10 +128,21 @@ export function AlternativesPage() {
         description="Atur daftar alternatif yang akan diperingkat."
         actions={
           bundle && (
-            <Button onClick={() => drafts.add()}>
-              <Plus />
-              Tambah alternatif
-            </Button>
+            <>
+              <Button onClick={() => drafts.add()}>
+                <Plus />
+                Tambah alternatif
+              </Button>
+              <ItemCsvActions
+                itemLabel="alternatif"
+                sessionName={session?.name ?? ''}
+                items={alternatives}
+                fields={CSV_FIELDS}
+                parse={parseAlternativesCsv}
+                build={buildAlternativesCsv}
+                upsert={upsertAlternatives}
+              />
+            </>
           )
         }
       />

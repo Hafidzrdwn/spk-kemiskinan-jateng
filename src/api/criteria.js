@@ -24,3 +24,13 @@ export async function deleteCriteriaMany(ids) {
   const { error } = await supabase.from('criteria').delete().in('id', ids)
   throwIfError(error)
 }
+
+export async function upsertCriteria(sessionId, records) {
+  const rows = records.map(({ position, ...input }) => ({
+    ...cleanRow(input),
+    session_id: sessionId,
+    position,
+  }))
+  const { error } = await supabase.from('criteria').upsert(rows, { onConflict: 'session_id,code' })
+  throwIfError(error)
+}
