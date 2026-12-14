@@ -12,15 +12,24 @@ import {
 } from '@/lib/format'
 
 describe('format tampilan', () => {
-  test('fmt memakai 4 desimal dengan koma', () => {
+  test('fmt membulatkan ke maksimal 4 desimal dengan koma', () => {
     expect(fmt(0.978657)).toBe('0,9787')
     expect(fmt(0.015251)).toBe('0,0153')
-    expect(fmt(2.5, 2)).toBe('2,50')
+    expect(fmt(15.05784)).toBe('15,0578')
+    expect(fmt(2.567, 2)).toBe('2,57')
+  })
+
+  test('fmt membuang nol di belakang koma', () => {
+    expect(fmt(15)).toBe('15')
+    expect(fmt(15.05)).toBe('15,05')
+    expect(fmt(0.131)).toBe('0,131')
+    expect(fmt(15.00004)).toBe('15')
+    expect(fmt(2.5, 2)).toBe('2,5')
   })
 
   test('fmt tidak menampilkan minus pada nol hasil pembulatan', () => {
-    expect(fmt(-0.00001)).toBe('0,0000')
-    expect(fmt(-0)).toBe('0,0000')
+    expect(fmt(-0.00001)).toBe('0')
+    expect(fmt(-0)).toBe('0')
   })
 
   test('fmtRaw memakai pemisah ribuan titik', () => {
@@ -32,7 +41,8 @@ describe('format tampilan', () => {
     expect(fmtPercent(0.416212)).toBe('41,62%')
     expect(fmtFull(0.9786572)).toBe('0,9786572')
     expect(texNum(0.978657)).toBe('0{,}9787')
-    expect(texNum(-0.5)).toBe('(-0{,}5000)')
+    expect(texNum(-0.5)).toBe('(-0{,}5)')
+    expect(fmtPercent(0.161)).toBe('16,1%')
     expect(texRaw(709785.5)).toBe('709.785{,}5')
     expect(texSci(0.000008164)).toBe('8{,}164\\times10^{-6}')
     expect(texSci(0)).toBe('0')

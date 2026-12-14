@@ -21,7 +21,7 @@ Tidak masuk: ekspor hasil, perbandingan metode, sensitivitas, grafik (spec 11).
 
 ## 5. Perilaku dan aturan
 - Stage `topsis`. Tabs segmented pill "Langkah 1" sampai "Langkah 7", tab awal Langkah 1, state tab lokal.
-- Setiap tab memakai `StepHeader`. Tabel `overflow-x-auto`, kolom pertama sticky, angka 4 desimal rata kanan.
+- Setiap tab memakai `StepHeader`. Tabel `overflow-x-auto`, kolom pertama sticky, angka maksimal 4 desimal (nol di belakang koma dibuang) rata kanan.
 
 | Tab | Isi |
 |-----|-----|
@@ -67,3 +67,4 @@ Tidak ada. Kedua pertanyaan draft dijawab dengan usulan masing-masing (lihat Riw
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-14 · Prompt 12: usulan dipakai apa adanya (baris Langkah 6 dan 7 urut position, teks arti langkah). `useWorkflow` mengembalikan `decisionMatrix` agar inspektor tidak menyusun ulang X. Selisih kuadrat di modal D+/D− ditulis dalam notasi ilmiah (`texSci`) karena dengan 4 atau 6 desimal hampir semuanya tampil nol. Nilai X di modal memakai `texRaw` (format asli seperti Langkah 1). Modal A+/A− memotong daftar 35 nilai y dan menyebut pemilik nilai, modal V menyebut peringkat.
+- 2026-12-15 · Atas permintaan pengguna: `fmt` kini membulatkan ke maksimal 4 desimal dan membuang nol di belakang koma (`15,0000` → `15`, `15,0500` → `15,05`, `15,0578` tetap). Berlaku juga untuk `fmtPercent` dan `texNum`. Presisi penuh di modal tidak berubah. Tech spec 7.5 dan Bagian 13 diperbarui.

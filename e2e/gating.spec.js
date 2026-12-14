@@ -110,7 +110,7 @@ test('gating mengikuti kelengkapan data dan konsistensi AHP', async ({ page }) =
 
   await test.step('AHP semua 1 membuka TOPSIS', async () => {
     await saveComparisons(page, ALL_EQUAL)
-    await expect(page.getByTestId('ahp-cr')).toHaveText('0,0000')
+    await expect(page.getByTestId('ahp-cr')).toHaveText('0')
     await shot('ahp-konsisten')
     await expectTopsisOpen(page)
     await shot('topsis-terbuka')

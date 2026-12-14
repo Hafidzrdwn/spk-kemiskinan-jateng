@@ -3,20 +3,19 @@ const FORMAT_ERROR = 'Gunakan koma untuk desimal dan tanpa pemisah ribuan.'
 const NEGATIVE_ERROR = 'Nilai tidak boleh negatif.'
 const INPUT_PATTERN = /^\d+(,\d+)?$/
 
-const fixedFormatters = new Map()
+const roundedFormatters = new Map()
 
-function fixedFormatter(decimals) {
-  if (!fixedFormatters.has(decimals)) {
-    fixedFormatters.set(
+function roundedFormatter(decimals) {
+  if (!roundedFormatters.has(decimals)) {
+    roundedFormatters.set(
       decimals,
       new Intl.NumberFormat(LOCALE, {
-        minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
         signDisplay: 'negative',
       }),
     )
   }
-  return fixedFormatters.get(decimals)
+  return roundedFormatters.get(decimals)
 }
 
 const rawFormatter = new Intl.NumberFormat(LOCALE, {
@@ -25,7 +24,7 @@ const rawFormatter = new Intl.NumberFormat(LOCALE, {
 })
 
 export function fmt(x, d = 4) {
-  return fixedFormatter(d).format(x)
+  return roundedFormatter(d).format(x)
 }
 
 export function fmtRaw(x) {

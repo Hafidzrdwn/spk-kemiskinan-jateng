@@ -505,9 +505,9 @@ Tanpa tanda pisah panjang dan tanpa titik koma.
 ### 7.5 `src/lib/format.js`
 | Fungsi | Perilaku | Contoh |
 |--------|----------|--------|
-| `fmt(x, d = 4)` | `Intl.NumberFormat('id-ID')` dengan `d` desimal tetap. Nilai yang dibulatkan menjadi nol tampil tanpa tanda minus | `fmt(0.978657)` → `0,9787`. `fmt(-0.00001)` → `0,0000` |
+| `fmt(x, d = 4)` | `Intl.NumberFormat('id-ID')` dibulatkan ke maksimal `d` desimal, nol di belakang koma dibuang. Nilai yang dibulatkan menjadi nol tampil tanpa tanda minus | `fmt(0.978657)` → `0,9787`. `fmt(15.05)` → `15,05`. `fmt(15)` → `15`. `fmt(-0.00001)` → `0` |
 | `fmtRaw(x)` | id-ID, maksimum 6 desimal, pemisah ribuan titik | `709785` → `709.785`. `6.93` → `6,93` |
-| `fmtPercent(x, d = 2)` | x pecahan, tampil persen | `0.416212` → `41,62%` |
+| `fmtPercent(x, d = 2)` | x pecahan, tampil persen (aturan `fmt`, maksimal `d` desimal) | `0.416212` → `41,62%` |
 | `fmtFull(x)` | presisi penuh untuk modal: `String(x)` dengan titik diganti koma | `0.9786572…` → `0,9786572…` |
 | `texNum(x, d = 4)` | untuk string LaTeX: hasil `fmt` dengan koma diganti `{,}`, nilai negatif dibungkus kurung | `0,9787` → `0{,}9787` |
 | `texRaw(x)` | untuk string LaTeX: hasil `fmtRaw` dengan koma diganti `{,}` (nilai asli X di modal TOPSIS) | `709785` → `709.785` |
@@ -721,7 +721,7 @@ Navigasi berupa Tabs bergaya segmented pill: Langkah 1 sampai 7. Tiap tab memaka
 5. **Solusi ideal A+ dan A−**: baris Jenis, A+, A−, Pemilik nilai A+, Pemilik nilai A−.
 6. **Jarak D+ dan D−**: tabel Kode, Nama, D+, D−. Rincian selisih kuadrat per kriteria ada di modal (klik D+ atau D−).
 7. **Nilai preferensi V dan peringkat**: tabel Kode, Nama, D+, D−, D+ + D−, V, Peringkat.
-Tabel lebar dibungkus `overflow-x-auto`, kolom pertama sticky, angka 4 desimal.
+Tabel lebar dibungkus `overflow-x-auto`, kolom pertama sticky, angka maksimal 4 desimal.
 
 ### 12.9 Hasil Ranking
 - Input cari (kode/nama). Tabel: Peringkat, Kode, Nama, D+, D−, V (V bisa diinspeksi).
@@ -736,7 +736,7 @@ Tabel lebar dibungkus `overflow-x-auto`, kolom pertama sticky, angka 4 desimal.
 
 ## 13. Pola Detail Rumus (hover + klik)
 
-- Tabel menampilkan angka **4 desimal** seperti Excel v3. Perhitungan internal tetap presisi penuh.
+- Tabel menampilkan angka yang dibulatkan ke **maksimal 4 desimal** seperti Excel v3, nol di belakang koma dibuang (`15,0500` tampil `15,05`, `15,0000` tampil `15`). Perhitungan internal tetap presisi penuh.
 - `InspectCell` membungkus angka hasil (`button` dengan gaya DESIGN.md: latar hijau sangat muda saat hover, cursor pointer, focus ring).
   - **Hover** (Tooltip, jeda ±300 ms): rumus umum (KaTeX) + teks kecil "Klik untuk melihat substitusi angka".
   - **Klik**: `InspectDialog` berisi (1) judul dan arti angka, (2) **Rumus umum**, (3) **Substitusi angka** baris demi baris, (4) **Hasil**: presisi penuh (`fmtFull`) dan nilai tampil, (5) catatan "Angka substitusi dibulatkan 4 desimal agar mudah dibaca. Hasil dihitung dari presisi penuh."
@@ -867,7 +867,7 @@ Catatan: spec versi sebelumnya salah menulis peringkat kasus ini. Nilai di atas 
 - `supabase/schema.sql` sudah dijalankan, `.env` terisi, `npm run dev` berjalan.
 - `npm run lint`, `npm run format:check`, `npm run build`, `npm test` lulus. `npm run test:e2e` lulus dengan screenshot lengkap.
 - Tidak ada `tailwind.config.js` dan `postcss.config.js`.
-- Benchmark 14.1 dan 14.2 identik dengan Excel v3, termasuk tampilan 4 desimal berkoma.
+- Benchmark 14.1 dan 14.2 identik dengan Excel v3, termasuk tampilan pembulatan 4 desimal berkoma (nol di belakang koma dibuang).
 - Semua aturan Bagian 9 berlaku. Tidak ada fitur out of scope.
 - Setiap sel hasil utama AHP/TOPSIS memiliki tooltip (hover) dan modal (klik) dengan LaTeX yang benar.
 - Tidak ada teks UI yang memakai tanda pisah panjang atau titik koma penghubung.

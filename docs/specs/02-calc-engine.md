@@ -34,7 +34,7 @@ Halaman AHP/TOPSIS butuh angka yang bukan keluaran rujukan. Agar matematika teta
 ### 4.5 `format.js`
 | Fungsi | Kontrak |
 |--------|---------|
-| `fmt(x, d = 4)` | `Intl.NumberFormat('id-ID')` dengan `d` desimal tetap. Hasil bulat nol tanpa minus |
+| `fmt(x, d = 4)` | `Intl.NumberFormat('id-ID')` dibulatkan ke maksimal `d` desimal, nol di belakang koma dibuang. Hasil bulat nol tanpa minus |
 | `fmtRaw(x)` | id-ID, maksimum 6 desimal, pemisah ribuan titik |
 | `fmtPercent(x, d = 2)` | `0.416212` → `41,62%` |
 | `fmtFull(x)` | `String(x)` dengan titik diganti koma |
@@ -114,3 +114,4 @@ Benchmark dibaca dari `src/data/bps_jateng_2025.json`. Toleransi tidak boleh dil
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-15 · Atas permintaan pengguna: `fmt` kini membulatkan ke maksimal 4 desimal dan membuang nol di belakang koma (`15,0000` → `15`, `15,0500` → `15,05`, `15,0578` tetap). Berlaku juga untuk `fmtPercent` dan `texNum`. Presisi penuh di modal tidak berubah. Tech spec 7.5 dan Bagian 13 diperbarui.
