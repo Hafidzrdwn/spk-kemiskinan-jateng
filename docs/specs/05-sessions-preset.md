@@ -77,3 +77,4 @@ Tidak ada.
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-14 · Revisi UX atas permintaan pengguna (disetujui): buat session tidak lagi pindah ke Dashboard, aktif otomatis hanya jika belum ada session aktif, toast dengan aksi "Aktifkan". Aksi baris menjadi `IconAction` Ubah dan Hapus plus dropdown "Aksi lain" (Aktifkan, Muat preset). AC-05-1, 05-2, 05-3, 05-6 disesuaikan, AC-05-9 ditambah. Tech spec 12.3 dan 14.6 ikut diubah.
 - 2026-12-14 · Atas permintaan pengguna: tombol proses memakai `LoadingButton` (DESIGN 6.1), dan memuat preset menampilkan toast memuat "Memuat data BPS Jateng 2025." yang diganti toast hasil.
+- 2026-12-15 · Atas permintaan pengguna: tabel session diberi pagination yang sama dengan Kriteria dan Alternatif (`TablePagination`, default 10 baris, pilihan 10/20/50).

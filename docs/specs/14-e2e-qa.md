@@ -25,7 +25,7 @@ Tidak masuk: tes visual/snapshot pembanding, tes lintas browser selain Chromium,
 2. Manajemen Session → buat `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong).
 3. Buka Dashboard lewat sidebar: Peringkat 1 "Kab. Brebes".
 4. Kriteria: 5 baris, C5 berbadge Cost.
-5. Alternatif: 35 baris, cari "Pekalongan" tersisa 2.
+5. Alternatif: 10 baris di halaman 1 dari total 35 (pagination), cari "Pekalongan" tersisa 2.
 6. Matriks: `matrix-progress` "175 / 175 sel terisi".
 7. AHP: `ahp-cr` "0,0153", status Konsisten, klik bobot C3 → modal berisi "0,4162".
 8. TOPSIS Langkah 7: V Brebes "0,9787", hover menampilkan tooltip rumus, klik membuka modal.
@@ -74,3 +74,4 @@ Tidak ada. Pertanyaan draft dijawab dengan usulannya (lihat Riwayat).
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-14 · Prompt 16: Dashboard kosong dicapai dengan menghapus `timbang.activeSessionId` dari `localStorage`. Langkah 2 dan 3 `flow.spec.js` serta langkah 3 `gating.spec.js` diselaraskan dengan tech spec 14.6 (tetap di Manajemen Session lalu buka Dashboard lewat sidebar, tambah data lewat baris input, bukan dialog). `helpers.js` juga berisi `createSession` dan `e2eName` agar kedua tes tidak menduplikasi langkah membuat session. QA: atribut `data-testid` di luar empat id yang diizinkan dihapus dari Dashboard dan Istilah. ESLint memakai globals Node untuk `e2e/` dan `playwright.config.js`.
 - 2026-12-14 · Revisi setelah uji pertama (permintaan pengguna): tampilan terpotong karena viewport 1440×900 lebih besar dari layar laptop, jadi diganti `viewport: null` dengan `--start-maximized`. Uji terlalu cepat untuk diikuti, jadi slowMo dinaikkan dari 400 ke 1000 ms, `snap` berhenti 2 detik setelah tiap screenshot, dan timeout per tes dinaikkan ke 300 detik.
+- 2026-12-15 · Langkah 5 `flow.spec.js` disesuaikan dengan pagination Alternatif (spec 06 AC-06-14): memeriksa 10 baris dan teks "Menampilkan 1 sampai 10 dari 35".

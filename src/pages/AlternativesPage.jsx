@@ -13,6 +13,7 @@ import { ItemCsvActions } from '@/components/common/ItemCsvActions'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SearchInput } from '@/components/common/SearchInput'
 import { SectionCard } from '@/components/common/SectionCard'
+import { TablePagination } from '@/components/common/TablePagination'
 import { SelectionBar } from '@/components/common/SelectionBar'
 import { StatusPill } from '@/components/common/StatusPill'
 import { StageGate } from '@/components/gate/StageGate'
@@ -21,6 +22,7 @@ import { useActiveSession } from '@/hooks/useActiveSession'
 import { useDialogTarget } from '@/hooks/useDialogTarget'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useDraftRows } from '@/hooks/useDraftRows'
+import { usePagination } from '@/hooks/usePagination'
 import { useRefreshSession } from '@/hooks/useRefreshSession'
 import { useRowSelection } from '@/hooks/useRowSelection'
 import { useWorkflow } from '@/hooks/useWorkflow'
@@ -86,7 +88,9 @@ export function AlternativesPage() {
 
   const alternatives = bundle?.alternatives ?? []
   const visible = alternatives.filter((alternative) => matchesQuery(alternative, query))
-  const selection = useRowSelection(visible.map((alternative) => alternative.id))
+  const pagination = usePagination(visible, { onChange: () => selection.clear() })
+  const pageAlternatives = pagination.pageItems
+  const selection = useRowSelection(pageAlternatives.map((alternative) => alternative.id))
 
   const drafts = useDraftRows((rows) => ({
     code: nextCode('A', [
@@ -102,12 +106,17 @@ export function AlternativesPage() {
     toast.success(`${fmtRaw(inputs.length)} alternatif ditambahkan.`)
   }
 
+  function handleSearch(text) {
+    setQuery(text)
+    pagination.reset()
+  }
+
   function handleUpdate(id, patch) {
     return mutations.update.mutateAsync({ id, patch })
   }
 
   function handleDeleteSelected() {
-    deleteDialog.show(visible.filter((alternative) => selection.isSelected(alternative.id)))
+    deleteDialog.show(pageAlternatives.filter((alternative) => selection.isSelected(alternative.id)))
   }
 
   function handleDelete() {
@@ -153,7 +162,7 @@ export function AlternativesPage() {
               {alternatives.length} alternatif · minimal 2
             </StatusPill>
             {alternatives.length > 0 && (
-              <SearchInput value={query} onChange={setQuery} placeholder="Cari kode atau nama" />
+              <SearchInput value={query} onChange={handleSearch} placeholder="Cari kode atau nama" />
             )}
           </div>
           <SelectionBar
@@ -162,7 +171,7 @@ export function AlternativesPage() {
             onDelete={handleDeleteSelected}
           />
           <AlternativesTable
-            alternatives={visible}
+            alternatives={pageAlternatives}
             isFiltered={alternatives.length > 0}
             selection={selection}
             onUpdate={handleUpdate}
@@ -174,6 +183,7 @@ export function AlternativesPage() {
               onSave: handleSaveDrafts,
             }}
           />
+          <TablePagination pagination={pagination} />
         </SectionCard>
       </StageGate>
 

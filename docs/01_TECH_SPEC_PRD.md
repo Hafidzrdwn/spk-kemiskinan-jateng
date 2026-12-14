@@ -148,13 +148,13 @@ src/
     errors.js  sessions.js  bundle.js  criteria.js  alternatives.js  assessments.js  comparisons.js  preset.js
   hooks/
     useActiveSession.jsx  useSessions.js  useSessionBundle.js  useWorkflow.js  useDocumentTitle.js
-    useRefreshSession.js  useDialogTarget.js  useRowSelection.js  useDraftRows.js
+    useRefreshSession.js  useDialogTarget.js  useRowSelection.js  useDraftRows.js  usePagination.js
   components/
     ui/                      hasil shadcn (jangan diedit selain styling yang diminta DESIGN.md)
     layout/   AppLayout.jsx  AppSidebar.jsx  Topbar.jsx  SessionCard.jsx
     common/   PageHeader.jsx  EmptyState.jsx  StatCard.jsx  StatusPill.jsx  ConfirmDialog.jsx  SearchInput.jsx  SectionCard.jsx  StepHeader.jsx
               FormField.jsx  FormDialogBody.jsx  TruncatedText.jsx  TypeBadge.jsx  IconAction.jsx  InlineEditCell.jsx
-              SelectionBar.jsx  DraftRows.jsx  LoadingButton.jsx  CsvImportDialog.jsx
+              SelectionBar.jsx  DraftRows.jsx  LoadingButton.jsx  CsvImportDialog.jsx  TablePagination.jsx
     gate/     StageGate.jsx  LockedPanel.jsx
     calc/     Latex.jsx  InspectProvider.jsx  InspectCell.jsx  InspectDialog.jsx  TermHeader.jsx
     charts/   PillBarChart.jsx  HalfGauge.jsx  RankBarChart.jsx
@@ -855,7 +855,7 @@ Catatan: spec versi sebelumnya salah menulis peringkat kasus ini. Nilai di atas 
 - `playwright.config.js`: `testDir: 'e2e'`, `workers: 1`, `fullyParallel: false`, `retries: 0`, `timeout: 300000`, `use: { baseURL: 'http://localhost:5173', headless: false, viewport: null, launchOptions: { slowMo: 1000, args: ['--start-maximized'] }, trace: 'retain-on-failure' }`, project `chromium` (`browserName: 'chromium'`), `webServer: { command: 'npm run dev', url: 'http://localhost:5173', reuseExistingServer: true }`. Muat `.env` dengan `import 'dotenv/config'`. Jendela dibuka maksimal dan halaman mengikuti ukuran layar agar tidak terpotong di layar laptop.
 - `e2e/helpers.js`: `snap(page, testName, label)` menyimpan screenshot full page ke `e2e/screenshots/<testName>/<NN>-<label>.png` (NN bertambah otomatis), lalu berhenti 2 detik agar langkah itu sempat terlihat. `cleanupE2eSessions()` menghapus semua session dengan nama berawalan `E2E ` lewat supabase-js (dipanggil `beforeAll` dan `afterAll`).
 - Pakai locator berbasis role/label/teks. `data-testid` hanya untuk: `ahp-cr`, `matrix-progress`, `cell-<kodeAlt>-<kodeKrit>`, `rank-row-<peringkat>`.
-- **`flow.spec.js`** (alur demo): Dashboard kosong → buat session `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong) → buka Dashboard lewat sidebar, Peringkat 1 Kab. Brebes → Kriteria 5 baris, C5 Cost → Alternatif 35, cari "Pekalongan" tersisa 2 → Matriks "175 / 175 sel terisi" → AHP: CR `0,0153`, status Konsisten, klik bobot C3 membuka modal berisi `0,4162` → TOPSIS Langkah 7: V Brebes `0,9787`, hover menampilkan tooltip rumus, klik membuka modal → Ranking: baris 1 Kab. Brebes, baris 35 Kota Salatiga `0,0743`. Screenshot di setiap langkah.
+- **`flow.spec.js`** (alur demo): Dashboard kosong → buat session `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong) → buka Dashboard lewat sidebar, Peringkat 1 Kab. Brebes → Kriteria 5 baris, C5 Cost → Alternatif 10 baris di halaman 1 dari 35 (pagination), cari "Pekalongan" tersisa 2 → Matriks "175 / 175 sel terisi" → AHP: CR `0,0153`, status Konsisten, klik bobot C3 membuka modal berisi `0,4162` → TOPSIS Langkah 7: V Brebes `0,9787`, hover menampilkan tooltip rumus, klik membuka modal → Ranking: baris 1 Kab. Brebes, baris 35 Kota Salatiga `0,0743`. Screenshot di setiap langkah.
 - **`gating.spec.js`**: buat session `E2E Gating <timestamp>` kosong → Matriks dan TOPSIS terkunci → tambah 3 kriteria dan 2 alternatif lewat baris input (tombol Tambah kriteria/alternatif) → isi 6 sel lewat edit langsung → simpan AHP semua `1` → TOPSIS terbuka → ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR → kembalikan semua `1` → terbuka lagi. Screenshot di setiap langkah.
 - Jika tes gagal: perbaiki **kode aplikasi**, bukan tes. Tes hanya boleh diubah jika bertentangan dengan spec, dan itu harus ditanyakan dulu.
 

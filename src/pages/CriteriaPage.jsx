@@ -12,6 +12,7 @@ import { ItemCsvActions } from '@/components/common/ItemCsvActions'
 import { TypeBadge } from '@/components/common/TypeBadge'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SectionCard } from '@/components/common/SectionCard'
+import { TablePagination } from '@/components/common/TablePagination'
 import { SelectionBar } from '@/components/common/SelectionBar'
 import { StatusPill } from '@/components/common/StatusPill'
 import { StageGate } from '@/components/gate/StageGate'
@@ -20,6 +21,7 @@ import { useActiveSession } from '@/hooks/useActiveSession'
 import { useDialogTarget } from '@/hooks/useDialogTarget'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useDraftRows } from '@/hooks/useDraftRows'
+import { usePagination } from '@/hooks/usePagination'
 import { useRefreshSession } from '@/hooks/useRefreshSession'
 import { useRowSelection } from '@/hooks/useRowSelection'
 import { useWorkflow } from '@/hooks/useWorkflow'
@@ -72,7 +74,9 @@ export function CriteriaPage() {
   const deleteDialog = useDialogTarget()
 
   const criteria = bundle?.criteria ?? []
-  const selection = useRowSelection(criteria.map((criterion) => criterion.id))
+  const pagination = usePagination(criteria, { onChange: () => selection.clear() })
+  const pageCriteria = pagination.pageItems
+  const selection = useRowSelection(pageCriteria.map((criterion) => criterion.id))
   const drafts = useDraftRows((rows) => ({
     code: nextCode('C', [
       ...criteria.map((criterion) => criterion.code),
@@ -95,7 +99,7 @@ export function CriteriaPage() {
   }
 
   function handleDeleteSelected() {
-    deleteDialog.show(criteria.filter((criterion) => selection.isSelected(criterion.id)))
+    deleteDialog.show(pageCriteria.filter((criterion) => selection.isSelected(criterion.id)))
   }
 
   function handleDelete() {
@@ -154,7 +158,7 @@ export function CriteriaPage() {
             onDelete={handleDeleteSelected}
           />
           <CriteriaTable
-            criteria={criteria}
+            criteria={pageCriteria}
             selection={selection}
             onUpdate={handleUpdate}
             onDelete={deleteDialog.show}
@@ -165,6 +169,7 @@ export function CriteriaPage() {
               onSave: handleSaveDrafts,
             }}
           />
+          <TablePagination pagination={pagination} />
         </SectionCard>
       </StageGate>
 

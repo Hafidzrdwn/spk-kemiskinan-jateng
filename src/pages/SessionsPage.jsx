@@ -7,12 +7,14 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { EmptyState } from '@/components/common/EmptyState'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SectionCard } from '@/components/common/SectionCard'
+import { TablePagination } from '@/components/common/TablePagination'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import dataset from '@/data/bps_jateng_2025.json'
 import { useActiveSession } from '@/hooks/useActiveSession'
 import { useDialogTarget } from '@/hooks/useDialogTarget'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { usePagination } from '@/hooks/usePagination'
 import { useSessions } from '@/hooks/useSessions'
 import { SessionFormDialog } from '@/pages/sessions/SessionFormDialog'
 import { SessionsTable } from '@/pages/sessions/SessionsTable'
@@ -89,6 +91,7 @@ export function SessionsPage() {
 
   const editing = formDialog.target
   const sessions = sessionsQuery.data ?? []
+  const pagination = usePagination(sessions)
 
   function announceCreated(session) {
     if (!activeSessionId) {
@@ -146,8 +149,9 @@ export function SessionsPage() {
       )
     }
     return (
-      <SessionsTable
-        sessions={sessions}
+      <>
+        <SessionsTable
+        sessions={pagination.pageItems}
         activeSessionId={activeSessionId}
         presetPendingId={mutations.preset.isPending ? mutations.preset.variables : null}
         actions={{
@@ -157,6 +161,8 @@ export function SessionsPage() {
           onLoadPreset: (session) => mutations.preset.mutate(session.id),
         }}
       />
+        <TablePagination pagination={pagination} />
+      </>
     )
   }
 

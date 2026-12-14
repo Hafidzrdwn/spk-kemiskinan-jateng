@@ -46,7 +46,12 @@ Tidak masuk: mengubah urutan (`position`) lewat UI, impor CSV kriteria dan alter
 - `PageHeader` aksi: tombol `default` "Tambah alternatif". Tanpa batas jumlah.
 - Tabel urut position: checkbox, Kode, Nama, Deskripsi, ikon Hapus. Edit inline, baris input (Kode, Nama, Deskripsi), dan hapus satu/banyak sama dengan Kriteria. Toast simpan "{n} alternatif ditambahkan."
 - Tabel kosong: "Belum ada alternatif. Klik Tambah alternatif untuk mulai." Hasil cari kosong: "Tidak ada alternatif yang cocok."
-- "Pilih semua" hanya memilih baris yang sedang tampil (hasil cari).
+- "Pilih semua" hanya memilih baris yang sedang tampil (hasil cari pada halaman tabel yang aktif).
+
+### 5.4 Pagination (Kriteria dan Alternatif)
+- `TablePagination` di bawah tabel: "Menampilkan {awal} sampai {akhir} dari {total}", pilihan "Baris per halaman" 10 (default), 20, 50, tombol halaman sebelumnya, nomor halaman, dan halaman berikutnya.
+- Mengubah kata kunci cari atau ukuran halaman kembali ke halaman 1. Pindah halaman mengosongkan pilihan baris.
+- Baris input baru tetap tampil di bawah baris halaman aktif.
 
 ### 5.3 Validasi (klien, sebelum kirim)
 | Field | Aturan |
@@ -92,6 +97,7 @@ Kode/nama ganda yang lolos klien tetap ditolak database (`23505`) dan pesannya t
 - AC-06-11 · Diberikan dua baris input dengan kode sama atau kode yang sudah ada, Ketika disimpan, Maka pesan "Kode {kode} sudah dipakai." tampil di baris terkait tanpa request.
 - AC-06-12 · Diberikan 3 alternatif dicentang, Ketika "Hapus terpilih" dikonfirmasi, Maka ketiganya terhapus dalam satu request dan toast "3 alternatif dihapus." tampil.
 - AC-06-13 · Diberikan pencarian aktif, Ketika "Pilih semua" dicentang, Maka hanya baris hasil cari yang terpilih.
+- AC-06-14 · Diberikan data preset, Ketika halaman Alternatif dibuka, Maka tampil 10 baris dan "Menampilkan 1 sampai 10 dari 35". Halaman 4 berisi 5 baris. Memilih 20 baris per halaman menampilkan 20 baris dari halaman 1.
 
 ## 9. Tes
 - Unit `utils.test.js`: `nextCode`, `nextPosition`, validasi, `draftErrors`.
@@ -106,3 +112,4 @@ Tidak ada.
 - 2026-12-14 · Revisi UX atas permintaan pengguna (disetujui): dialog tambah/ubah diganti edit inline per sel dan baris tambah inline, ditambah tambah banyak (tempel daftar) dan hapus banyak dengan checkbox. AC ditulis ulang (06-1 sampai 06-13). Tech spec 3, 8.2, 12.4, 12.5, 14.6 dan DESIGN 6.1, 6.12 ikut diubah.
 - 2026-12-14 · Atas permintaan pengguna: tombol Tambah, Simpan, dan Hapus menampilkan spinner saat memproses (`LoadingButton`), Select jenis nonaktif dengan spinner selama menyimpan.
 - 2026-12-14 · Revisi kedua atas permintaan pengguna (disetujui): baris tambah yang selalu tampil dan dialog tempel daftar dihapus. Diganti baris input yang muncul setelah tombol "Tambah kriteria/alternatif" diklik, bisa ditambah dan dihapus per baris, lalu disimpan sekaligus dalam satu request. Impor CSV kriteria dan alternatif dipindah ke spec 08 (Prompt 10). `createCriterion` dan `createAlternative` diganti `create*Many`. AC-06-1, 06-3, 06-6, 06-9, 06-10, 06-11 diubah.
+- 2026-12-15 · Atas permintaan pengguna: pagination untuk tabel Kriteria dan Alternatif (default 10, pilihan 10/20/50). "Pilih semua" hanya memilih baris di halaman aktif. Hook `usePagination` dan komponen `TablePagination` dipakai ulang di Manajemen Session. AC-06-14 ditambahkan.

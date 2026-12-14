@@ -43,10 +43,13 @@ test('alur demo data BPS Jateng 2025', async ({ page }) => {
     await shot('kriteria')
   })
 
-  await test.step('Alternatif berisi 35 baris dan bisa dicari', async () => {
+  await test.step('Alternatif 35 baris dengan pagination dan bisa dicari', async () => {
     await page.goto('/alternatives')
     const rows = page.getByRole('checkbox', { name: /^Pilih A\d+$/ })
-    await expect(rows).toHaveCount(35, { timeout: LOAD_TIMEOUT })
+    await expect(page.getByText('Menampilkan 1 sampai 10 dari 35')).toBeVisible({
+      timeout: LOAD_TIMEOUT,
+    })
+    await expect(rows).toHaveCount(10)
     await page.getByRole('searchbox', { name: 'Cari kode atau nama' }).fill('Pekalongan')
     await expect(rows).toHaveCount(2)
     await shot('alternatif-cari')
