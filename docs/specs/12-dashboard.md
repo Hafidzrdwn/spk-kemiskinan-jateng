@@ -1,5 +1,5 @@
 # 12 · Dashboard
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 7.6 (`getSteps`), 12.2, 14.2, Lampiran B. DESIGN.md 6.2, 6.3, 6.11, 7.1 sampai 7.3, 11.
 
 ## 1. Tujuan
@@ -10,13 +10,13 @@ Masuk: `DashboardPage`, `HalfGauge`, `PillBarChart`, daftar ringkas peringkat.
 Tidak masuk: widget referensi yang tidak dipakai (avatar, notifikasi, time tracker, reminders), grafik selain bobot dan progres.
 
 ## 3. File yang dibuat atau diubah
-`src/pages/DashboardPage.jsx`, `src/pages/dashboard/RankList.jsx` **(usulan)**, `src/components/charts/HalfGauge.jsx`, `src/components/charts/PillBarChart.jsx`.
+`src/pages/DashboardPage.jsx`, `src/pages/dashboard/RankList.jsx`, `src/pages/dashboard/StepList.jsx`, `src/components/charts/HalfGauge.jsx`, `src/components/charts/PillBarChart.jsx`.
 
 ## 4. Kontrak data dan fungsi
 - Data: `useWorkflow()` → `session`, `status`, `steps`, `ahp`, `topsis`, `bundle`. Tidak dibungkus `StageGate`.
 - `HalfGauge` prop: `steps` (hasil `getSteps`). Menghitung tampilan saja: jumlah `done`, satu `current`, sisanya arsir.
-- `PillBarChart` prop: `data = { code, weight }[]` urut position. Warna menurut urutan bobot (`weightRanks`).
-- `RankList` prop: `title`, `items = { rank, code, name, value }[]`, `tone: 'top' | 'bottom'`.
+- `PillBarChart` prop: `data = { code, weight, rank }[]` urut position. `rank` diambil dari `ahp.weightRanks` dan menentukan warna, sehingga komponen tidak menghitung urutan sendiri.
+- `RankList` prop: `title`, `items = { rank, code, name, value }[] | null`, `tone: 'top' | 'bottom'`, `fallback` (ditampilkan saat `items` null, berisi pesan langkah berikutnya).
 
 ## 5. Perilaku dan aturan
 - Tanpa session aktif: hanya `EmptyState` "Belum ada session aktif" + tombol "Buka Manajemen Session".
@@ -59,9 +59,8 @@ Tidak masuk: widget referensi yang tidak dipakai (avatar, notifikasi, time track
 - AC-12-3 sampai 12-6: manual (Prompt 14).
 
 ## 10. Pertanyaan terbuka
-1. Setuju grafik bobot tetap tampil saat CR > 0,10 dengan penanda "Tidak konsisten"?
-2. Setuju kartu Konsistensi AHP menampilkan "-" saat belum dihitung?
-3. Setuju teks bertanda usulan?
+Tidak ada. Ketiga pertanyaan draft dijawab dengan usulan masing-masing (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 14: usulan dipakai apa adanya (grafik bobot tetap tampil saat CR > 0,10 dengan penanda, kartu Konsistensi AHP "-" saat belum dihitung, teks bertanda usulan, file `RankList.jsx`). Ditambah `StepList.jsx` untuk daftar 6 langkah. Kontrak `PillBarChart` membawa `rank` dan `RankList` menerima `fallback`. `EmptyState` bobot memakai judul "Belum dihitung" dan tombol "Buka Perhitungan AHP". Nama alternatif di kartu Peringkat 1 memakai ukuran H1 agar tidak terbungkus. Saat memuat dan gagal memuat, Dashboard memakai `StageGate stage="session"`. Perbaikan umum: `cn` kini mengenal ukuran teks kustom (`text-display`, `text-caption`, dan lainnya) yang sebelumnya terbuang oleh tailwind-merge saat digabung dengan warna teks.

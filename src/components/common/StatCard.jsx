@@ -9,7 +9,7 @@ export function StatCard({ title, value, caption, chip, to, variant = 'default' 
   return (
     <div
       className={cn(
-        'flex min-h-[136px] flex-col justify-between gap-3 rounded-card p-5',
+        'flex h-full min-h-[136px] flex-col justify-between gap-3 rounded-card p-5',
         isHero ? 'bg-hero text-white' : 'border bg-card',
       )}
     >

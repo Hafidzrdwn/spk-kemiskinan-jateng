@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'vitest'
-import { nextCode, nextPosition } from '@/lib/utils'
+import { cn, nextCode, nextPosition } from '@/lib/utils'
 import { codeError, draftErrors, nameError } from '@/lib/validation'
+
+describe('cn', () => {
+  test('ukuran teks kustom tidak hilang saat digabung dengan warna teks', () => {
+    expect(cn('text-caption', 'text-ink')).toBe('text-caption text-ink')
+    expect(cn('text-display text-white', 'text-h1')).toBe('text-white text-h1')
+  })
+})
 
 describe('nextCode', () => {
   test('angka terbesar ditambah satu', () => {

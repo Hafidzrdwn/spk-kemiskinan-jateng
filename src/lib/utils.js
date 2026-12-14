@@ -1,5 +1,11 @@
 import { clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+// Ukuran teks kustom dari @theme (--text-*) harus didaftarkan, kalau tidak twMerge mengira
+// text-caption dan sejenisnya adalah warna lalu membuangnya saat digabung dengan text-ink.
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: ['display', 'h1', 'h2', 'title', 'small', 'caption', 'label'] } },
+})
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs))
