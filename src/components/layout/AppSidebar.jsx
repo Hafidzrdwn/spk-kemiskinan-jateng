@@ -1,4 +1,4 @@
-import { Lock, Scale } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 import {
   Sidebar,
@@ -65,9 +65,7 @@ export function AppSidebar() {
     >
       <SidebarHeader className="px-4 pt-5 pb-3 group-data-[collapsible=icon]:px-5">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white">
-            <Scale className="size-[18px]" strokeWidth={1.75} />
-          </span>
+          <img src="/favicon.svg" alt="" className="size-9 shrink-0" />
           <div className="min-w-0 group-data-[collapsible=icon]:hidden">
             <p className="text-lg leading-6 font-bold text-ink">Timbang</p>
             <p className="text-caption text-muted-foreground">SPK AHP dan TOPSIS</p>
