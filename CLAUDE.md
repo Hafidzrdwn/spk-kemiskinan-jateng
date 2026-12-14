@@ -27,6 +27,7 @@ npm run lint           # ESLint
 npm run format:check   # Prettier (npm run format untuk merapikan)
 npm test               # Vitest unit
 npm run test:e2e       # Playwright E2E (headed, butuh .env dan Supabase siap)
+npm run test:report    # screenshot laporan ke Vercel, session simulasi_uas
 ```
 
 ## Alur kerja Spec-Driven Development

@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: 'e2e',
+  testIgnore: 'report.spec.js',
   workers: 1,
   fullyParallel: false,
   retries: 0,

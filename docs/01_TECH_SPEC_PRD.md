@@ -163,7 +163,7 @@ src/
     AssessmentsPage.jsx  AhpPage.jsx  TopsisPage.jsx  RankingPage.jsx  GlossaryPage.jsx  NotFoundPage.jsx
     (komponen yang hanya dipakai satu halaman boleh berada di folder pages/<nama>/)
 tests/unit/                  ahp.test.js  topsis.test.js  format.test.js  csv.test.js  workflow.test.js  utils.test.js
-e2e/                         flow.spec.js  gating.spec.js  helpers.js  screenshots/ (dihasilkan, di-gitignore)
+e2e/                         flow.spec.js  gating.spec.js  helpers.js  report.spec.js  screenshots/ (dihasilkan, di-gitignore)
 playwright.config.js  vite.config.js  jsconfig.json  components.json  vercel.json  .env.example  .prettierrc
 ```
 
@@ -248,7 +248,8 @@ Isi token warna, font, radius, dan utilitas mengikuti `DESIGN.md` Bagian 2 dan 7
   "format": "prettier --write .",
   "format:check": "prettier --check .",
   "test": "vitest run",
-  "test:e2e": "playwright test"
+  "test:e2e": "playwright test",
+  "test:report": "playwright test --config playwright.report.config.js"
 }
 ```
 `.prettierrc`: `{ "semi": false, "singleQuote": true, "printWidth": 100 }`. Abaikan `dist`, `docs`, `berkas`, `src/components/ui` di `.prettierignore`.
