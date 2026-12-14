@@ -1,25 +1,21 @@
 import 'dotenv/config'
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: 'e2e',
   workers: 1,
   fullyParallel: false,
   retries: 0,
-  timeout: 120000,
+  timeout: 300000,
   use: {
     baseURL: 'http://localhost:5173',
     headless: false,
-    launchOptions: { slowMo: 400 },
+    // Jendela dibuka maksimal dan halaman mengikuti ukurannya agar tidak terpotong di layar kecil.
+    viewport: null,
+    launchOptions: { slowMo: 1000, args: ['--start-maximized'] },
     trace: 'retain-on-failure',
   },
-  projects: [
-    {
-      name: 'chromium',
-      // viewport ditaruh setelah devices agar tidak tertimpa 1280x720 bawaan Desktop Chrome
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
-    },
-  ],
+  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:5173',

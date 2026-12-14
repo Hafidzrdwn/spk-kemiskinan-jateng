@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { createClient } from '@supabase/supabase-js'
 
 const E2E_PREFIX = 'E2E '
+// Jeda setelah tiap langkah agar hasilnya sempat terlihat di browser sebelum lanjut.
+const STEP_PAUSE = 2000
 const counters = new Map()
 
 export async function snap(page, testName, label) {
@@ -14,6 +16,7 @@ export async function snap(page, testName, label) {
     fullPage: true,
     animations: 'disabled',
   })
+  await page.waitForTimeout(STEP_PAUSE)
 }
 
 export async function cleanupE2eSessions() {
