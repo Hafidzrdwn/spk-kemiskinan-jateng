@@ -60,7 +60,7 @@ export function HalfGauge({ steps }) {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="relative w-full max-w-[260px]">
+      <div className="relative w-full max-w-65">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full"
@@ -132,7 +132,7 @@ export function HalfGauge({ steps }) {
           marker={
             <span
               aria-hidden="true"
-              className="size-3 rounded-[4px] border border-brand-200 bg-hatch"
+              className="size-3 rounded-lg border border-brand-200 bg-hatch"
             />
           }
         />
