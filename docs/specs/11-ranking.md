@@ -1,5 +1,5 @@
 # 11 · Hasil Ranking
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 12.9, 13, 14.2, 14.6 (data-testid). DESIGN.md 6.6, 7.4.
 
 ## 1. Tujuan
@@ -14,7 +14,7 @@ Tidak masuk: ekspor PDF/Excel, analisis sensitivitas, kontribusi kriteria, peta 
 
 ## 4. Kontrak data dan fungsi
 - Data: `useWorkflow()` → `topsis` (`order`, `ranks`, `dPlus`, `dMinus`, `preference`), `bundle.alternatives`. Halaman dibungkus `InspectProvider`.
-- `RankBarChart` prop: `data = { label, value }[]` (label `kode · nama`), `tone: 'top' | 'bottom'`. Memakai Recharts lewat `ChartContainer` shadcn, `layout="vertical"`.
+- `RankBarChart` prop: `data = { label, fullLabel, value }[]` (label `kode · nama`, dipotong bila lebih dari 28 karakter, `fullLabel` untuk tooltip), `tone: 'top' | 'bottom'`. Memakai Recharts lewat `ChartContainer` shadcn, `layout="vertical"`.
 
 ## 5. Perilaku dan aturan
 - Stage `topsis`.
@@ -53,8 +53,8 @@ Judul kartu dan teks cari bertanda **(usulan)**.
 - AC-11-2 sampai 11-6: manual (Prompt 13).
 
 ## 10. Pertanyaan terbuka
-1. Setuju urutan grafik dari peringkat terkecil di atas (termasuk grafik 5 terbawah: 31 di atas, 35 di bawah)?
-2. Setuju label grafik panjang dipotong dengan tooltip?
+Tidak ada. Kedua pertanyaan draft dijawab dengan usulan masing-masing (lihat Riwayat).
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Prompt 13: usulan dipakai apa adanya (grafik urut peringkat terkecil di atas, label lebih dari 28 karakter dipotong dengan teks lengkap di tooltip grafik, judul kartu dan teks cari). `RankBarChart` menerima `data = { label, fullLabel, value }[]` agar tooltip bisa menampilkan label lengkap. Tabel peringkat hanya 6 kolom sehingga tidak memakai kolom sticky. Dengan alternatif kurang dari 8, sorotan 5 teratas menang sesuai aturan tumpang tindih.
