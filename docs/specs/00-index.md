@@ -22,7 +22,7 @@ Usulan yang ditandai **(usulan)** di dalam spec adalah keputusan yang belum ada 
 | 12 | `12-dashboard.md` | Dashboard | 14 | selesai |
 | 13 | `13-glossary-page.md` | Halaman Istilah (non-MVP) | 15 | selesai |
 | 14 | `14-e2e-qa.md` | Playwright flow dan gating, QA, README | 16 | selesai |
-| 15 | `15-deploy.md` | Deploy Vercel | 17 | disetujui |
+| 15 | `15-deploy.md` | Deploy Vercel | 17 | selesai |
 
 ## Keputusan yang sudah disepakati sebelum spec ditulis (Prompt 0 dan 1)
 - `.gitignore` tidak lagi mengabaikan `docs/`. `berkas/` tetap diabaikan.

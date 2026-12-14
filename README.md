@@ -51,6 +51,23 @@ Preset berisi 5 kriteria, 35 alternatif, 175 nilai matriks, dan perbandingan AHP
 
 Tes E2E membutuhkan `.env` yang terisi dan schema yang sudah dijalankan. Browser Chromium terbuka dan berjalan perlahan agar setiap langkah terlihat. Screenshot setiap langkah tersimpan di `e2e/screenshots/<nama-tes>/`. Session uji berawalan `E2E ` dihapus otomatis sebelum dan sesudah tes.
 
+## Deploy ke Vercel
+
+Aplikasi dideploy sebagai SPA. `vercel.json` mengarahkan semua path ke `index.html`, jadi membuka atau me-refresh halaman seperti `/topsis` tidak menghasilkan 404.
+
+1. Pastikan build lokal berhasil dengan `npm run build`, lalu cek hasilnya dengan `npm run preview` dan buka langsung http://localhost:4173/topsis.
+2. Push repo ke GitHub. File `.env` tidak ikut ter-push karena sudah ada di `.gitignore`.
+3. Di Vercel, klik **Add New > Project**, lalu import repo GitHub tersebut.
+4. Atur project:
+   - Framework Preset: **Vite**
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Node.js Version (di Settings > Build and Deployment): 22.x
+5. Buka **Environment Variables**, tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dengan nilai yang sama seperti `.env` lokal.
+6. Klik **Deploy**. Setelah selesai, buka URL yang diberikan Vercel lalu jalankan skrip demo di bawah. Hasilnya harus sama dengan lokal (Peringkat 1 Kab. Brebes, CR 0,0153).
+
+Variabel `VITE_*` dibaca saat build, bukan saat aplikasi berjalan. Jika nilainya diubah di Vercel, jalankan **Redeploy** agar perubahan terpakai.
+
 ## Skrip demo (sekitar 8 menit)
 
 1. **Manajemen Session**: buat `Demo Final` dengan centang data BPS Jateng 2025, lalu aktifkan (otomatis jika belum ada session aktif).

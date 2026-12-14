@@ -1,5 +1,5 @@
 # 15 · Deploy Vercel
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 0 (D14), 4.1, 4.7, 15.
 
 ## 1. Tujuan
@@ -43,3 +43,4 @@ Tidak ada.
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-15 · Prompt 17: `vercel.json` sudah sesuai tech spec 4.7 sehingga tidak diubah. README ditambah bagian "Deploy ke Vercel" termasuk cek `npm run preview` di `/topsis`, pengaturan Node.js 22.x (Vite 8 butuh Node 22.12 ke atas), dan catatan redeploy saat env berubah. Verifikasi dijalankan pengguna.
