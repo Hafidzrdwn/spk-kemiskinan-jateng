@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { fmt, fmtFull, fmtPercent, fmtRaw, parseInputNumber, texNum } from '@/lib/format'
+import { fmt, fmtDate, fmtFull, fmtPercent, fmtRaw, parseInputNumber, texNum } from '@/lib/format'
 
 describe('format tampilan', () => {
   test('fmt memakai 4 desimal dengan koma', () => {
@@ -43,5 +43,11 @@ describe('parseInputNumber', () => {
     expect(parseInputNumber('abc')).toEqual(formatError)
     expect(parseInputNumber('5,')).toEqual(formatError)
     expect(parseInputNumber('-5')).toEqual({ error: 'Nilai tidak boleh negatif.' })
+  })
+})
+
+describe('fmtDate', () => {
+  test('tanggal pendek berbahasa Indonesia', () => {
+    expect(fmtDate('2026-12-14T05:00:00Z')).toBe('14 Des 2026')
   })
 })

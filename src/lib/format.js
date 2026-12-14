@@ -52,3 +52,13 @@ export function parseInputNumber(text) {
   if (!INPUT_PATTERN.test(trimmed)) return { error: FORMAT_ERROR }
   return { value: Number(trimmed.replace(',', '.')) }
 }
+
+const dateFormatter = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+})
+
+export function fmtDate(iso) {
+  return dateFormatter.format(new Date(iso))
+}
