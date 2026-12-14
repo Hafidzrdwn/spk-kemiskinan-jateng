@@ -1,5 +1,5 @@
 # 06 · Kriteria dan Alternatif
-Status: disetujui
+Status: selesai
 Rujukan: tech spec bagian 5.2 (batasan kolom), 8.2, 9.4, 12.4, 12.5, Lampiran A (Benefit, Cost), Lampiran B. DESIGN.md 6.1 sampai 6.4, 6.6, 6.11.
 
 ## 1. Tujuan

@@ -15,7 +15,7 @@ export function SearchInput({ value, onChange, placeholder = 'Cari' }) {
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="pl-10"
+        className="pl-10 [&::-webkit-search-cancel-button]:appearance-none"
       />
     </div>
   )
