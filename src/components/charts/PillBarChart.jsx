@@ -14,7 +14,7 @@ function PillBar({ code, weight, rank, maxWeight }) {
   const isTop = rank === 1
 
   return (
-    <div className="flex w-10 shrink-0 flex-col items-center gap-2">
+    <div className="flex w-14 shrink-0 flex-col items-center gap-2">
       <span
         className={cn(
           'num flex h-6 items-center text-caption font-medium whitespace-nowrap',
@@ -44,7 +44,7 @@ export function PillBarChart({ data }) {
 
   return (
     <div className="overflow-x-auto">
-      <div className="flex min-w-fit justify-center gap-4 px-2">
+      <div className="flex min-w-fit justify-center px-2">
         {data.map((item) => (
           <PillBar key={item.code} {...item} maxWeight={maxWeight} />
         ))}

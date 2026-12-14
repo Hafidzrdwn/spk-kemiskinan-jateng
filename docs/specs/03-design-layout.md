@@ -106,3 +106,4 @@ Semua AC dicek manual di browser (Prompt 5). AC-03-7 dicek dengan grep. AC-03-4 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-14 · Atas permintaan pengguna: chip session di topbar menjadi dropdown untuk mengganti session dari halaman mana pun. Chip tampil "Pilih session" saat belum ada session aktif. AC-03-9 ditambah.
+- 2026-12-14 · Perapian UI setelah review screenshot E2E: komponen shadcn di `src/components/ui` kini memakai `cn` dari `@/lib/utils` (alias di components.json). Paket `cn` sebelumnya membuang ukuran teks kustom seperti `text-label` dan `text-caption`. Semua dialog dibatasi setinggi layar dan bisa digulir. Scrollbar dibuat tipis dengan warna token, area konten dan sidebar memakai `scrollbar-gutter: stable` agar lebar tidak bergeser.

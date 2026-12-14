@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
 
 function Section({ label, children }) {
   return (
@@ -17,14 +18,30 @@ function Section({ label, children }) {
 }
 
 function FormulaBlock({ children }) {
-  return <div className="overflow-x-auto rounded-[14px] bg-panel p-4">{children}</div>
+  return (
+    <div className="overflow-x-auto rounded-[14px] bg-panel px-4 py-3 [&_.katex-display]:my-0">
+      {children}
+    </div>
+  )
 }
 
-function ResultRow({ label, value }) {
+function ResultCard({ label, value, emphasis = false }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b py-2 last:border-b-0">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="num text-sm font-semibold break-all text-ink">{value}</span>
+    <div
+      className={cn(
+        'grid min-w-0 gap-1 rounded-[14px] border px-4 py-3',
+        emphasis && 'border-brand-200 bg-brand-50',
+      )}
+    >
+      <span className="text-caption font-medium text-muted-foreground">{label}</span>
+      <span
+        className={cn(
+          'num font-semibold break-all',
+          emphasis ? 'text-h2 text-brand-800' : 'text-sm text-ink',
+        )}
+      >
+        {value}
+      </span>
     </div>
   )
 }
@@ -32,40 +49,40 @@ function ResultRow({ label, value }) {
 export function InspectDialog({ open, onOpenChange, inspection }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[720px]">
+      <DialogContent className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-[680px]">
         {inspection && (
-          <div className="grid min-w-0 gap-5">
-            <DialogHeader>
+          <>
+            <DialogHeader className="gap-1.5 border-b px-6 pt-6 pb-4 pr-12">
               <DialogTitle>{inspection.title}</DialogTitle>
-            </DialogHeader>
-            <Section label="Arti">
               <DialogDescription>{inspection.description}</DialogDescription>
-            </Section>
-            <Section label="Rumus umum">
-              <FormulaBlock>
-                <Latex latex={inspection.general} display />
-              </FormulaBlock>
-            </Section>
-            <Section label="Substitusi angka">
-              <FormulaBlock>
-                <div className="grid gap-1">
-                  {inspection.steps.map((step) => (
-                    <Latex key={step} latex={step} display className="[&_.katex-display]:my-1" />
-                  ))}
+            </DialogHeader>
+            <div className="grid min-h-0 gap-5 overflow-y-auto px-6 py-5">
+              <Section label="Rumus umum">
+                <FormulaBlock>
+                  <Latex latex={inspection.general} display />
+                </FormulaBlock>
+              </Section>
+              <Section label="Substitusi angka">
+                <FormulaBlock>
+                  <div className="grid gap-2">
+                    {inspection.steps.map((step) => (
+                      <Latex key={step} latex={step} display />
+                    ))}
+                  </div>
+                </FormulaBlock>
+              </Section>
+              <Section label="Hasil">
+                <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                  <ResultCard label="Nilai tampil" value={inspection.result.shown} emphasis />
+                  <ResultCard label="Presisi penuh" value={inspection.result.full} />
                 </div>
-              </FormulaBlock>
-            </Section>
-            <Section label="Hasil">
-              <div>
-                <ResultRow label="Presisi penuh" value={inspection.result.full} />
-                <ResultRow label="Nilai tampil" value={inspection.result.shown} />
-              </div>
-            </Section>
-            <p className="text-caption text-muted-foreground">
+              </Section>
+            </div>
+            <p className="border-t px-6 py-3 text-caption text-muted-foreground">
               Angka substitusi dibulatkan 4 desimal agar mudah dibaca. Hasil dihitung dari presisi
               penuh.
             </p>
-          </div>
+          </>
         )}
       </DialogContent>
     </Dialog>

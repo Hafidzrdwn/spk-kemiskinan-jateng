@@ -74,7 +74,7 @@ export function AppSidebar() {
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="[scrollbar-gutter:stable]">
         {NAV_GROUPS.map((group) => (
           <SidebarGroup key={group.label} className="px-3 group-data-[collapsible=icon]:px-[18px]">
             <SidebarGroupLabel className="px-3 text-label font-semibold text-muted-foreground uppercase">

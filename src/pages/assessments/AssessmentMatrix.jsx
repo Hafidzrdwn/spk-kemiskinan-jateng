@@ -41,10 +41,12 @@ function CriterionHeader({ criterion }) {
   return (
     <TableHead className="h-auto min-w-[150px] py-2.5 align-top whitespace-normal">
       <div className="flex flex-col items-end gap-1 text-right">
-        <span className="font-semibold text-ink">{criterion.code}</span>
+        <div className="flex items-center gap-2">
+          <TypeBadge type={criterion.type} />
+          <span className="font-semibold text-ink">{criterion.code}</span>
+        </div>
         <span className="text-body">{criterion.name}</span>
         {criterion.unit && <span className="text-muted-foreground">{criterion.unit}</span>}
-        <TypeBadge type={criterion.type} />
       </div>
     </TableHead>
   )

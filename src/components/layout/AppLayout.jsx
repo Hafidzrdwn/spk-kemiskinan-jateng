@@ -14,7 +14,7 @@ export function AppLayout() {
           <div className="px-6 pt-6">
             <Topbar />
           </div>
-          <div className="flex flex-1 flex-col overflow-y-auto px-6 pt-6 pb-5">
+          <div className="flex flex-1 flex-col overflow-y-auto px-6 pt-6 pb-5 [scrollbar-gutter:stable]">
             <div className="flex-1">
               <Outlet />
             </div>

@@ -146,6 +146,8 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-subtle) 70%, transparent) transparent;
   }
   body {
     @apply bg-canvas font-sans text-body antialiased;

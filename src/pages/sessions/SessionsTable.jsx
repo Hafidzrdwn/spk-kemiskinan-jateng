@@ -97,7 +97,7 @@ export function SessionsTable({ sessions, activeSessionId, presetPendingId, acti
                     <span className="max-w-[240px] truncate font-semibold text-ink">
                       {session.name}
                     </span>
-                    {isActive && <Badge>Aktif</Badge>}
+                    {isActive && <Badge className="shrink-0">Aktif</Badge>}
                   </div>
                 </TableCell>
                 <TableCell className="w-full max-w-0 text-muted-foreground">

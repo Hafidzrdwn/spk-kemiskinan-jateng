@@ -79,3 +79,4 @@ Tidak ada. Ketiga pertanyaan draft dijawab dengan usulan masing-masing (lihat Ri
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
 - 2026-12-14 · Prompt 11: usulan dipakai apa adanya (singkatan dari glosarium dengan fallback `{kode} ({nama})`, `description` dari `long` glosarium, teks UI dan nama file). Langkah 2 sampai 5 ditaruh di `pages/ahp/AhpResultSteps.jsx`. Pencocokan singkatan memakai kesamaan nama (bukan awalan) agar tidak salah cocok. Modal RI menambahkan tabel RI n = 3 sampai 10 di bagian Arti. Tooltip rumus muncul setelah 300 ms, tooltip singkatan langsung.
+- 2026-12-14 · Perapian UI setelah review screenshot E2E: modal rumus dibatasi setinggi layar. Judul dan arti tetap di atas, isi bergulir di dalam modal, dan catatan pembulatan di bawah. Arti ditulis langsung di bawah judul. Kotak rumus lebih rapat. Hasil tampil sebagai dua kartu (Nilai tampil yang ditonjolkan dan Presisi penuh). Isi dan urutan bagian tidak berubah.
