@@ -1,8 +1,13 @@
-import { Loader2 } from 'lucide-react'
-import { RowActions } from '@/components/common/RowActions'
+import { CircleCheck, Database, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
+import { IconAction } from '@/components/common/IconAction'
 import { TruncatedText } from '@/components/common/TruncatedText'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Table,
   TableBody,
@@ -17,30 +22,52 @@ function isEmptySession(session) {
   return session.criteriaCount === 0 && session.alternativesCount === 0
 }
 
+function MoreActions({ session, isActive, presetPending, actions }) {
+  const canLoadPreset = isEmptySession(session)
+  if (isActive && !canLoadPreset && !presetPending) {
+    return <span aria-hidden="true" className="size-8" />
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <IconAction label="Aksi lain" icon={MoreHorizontal} pending={presetPending} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-[248px]">
+        {!isActive && (
+          <DropdownMenuItem onSelect={() => actions.onActivate(session)}>
+            <CircleCheck />
+            Aktifkan
+          </DropdownMenuItem>
+        )}
+        {canLoadPreset && (
+          <DropdownMenuItem onSelect={() => actions.onLoadPreset(session)}>
+            <Database />
+            Muat preset BPS Jateng 2025
+          </DropdownMenuItem>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 function SessionActions({ session, isActive, presetPending, actions }) {
   return (
-    <RowActions
-      className="max-w-[300px] flex-wrap"
-      onEdit={() => actions.onEdit(session)}
-      onDelete={() => actions.onDelete(session)}
-    >
-      {isEmptySession(session) && (
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={presetPending}
-          onClick={() => actions.onLoadPreset(session)}
-        >
-          {presetPending && <Loader2 className="animate-spin" />}
-          Muat preset BPS Jateng 2025
-        </Button>
-      )}
-      {!isActive && (
-        <Button variant="ghost" size="sm" onClick={() => actions.onActivate(session)}>
-          Aktifkan
-        </Button>
-      )}
-    </RowActions>
+    <div className="flex items-center justify-end gap-1">
+      <IconAction label="Ubah" icon={Pencil} onClick={() => actions.onEdit(session)} />
+      <IconAction
+        label="Hapus"
+        icon={Trash2}
+        tone="danger"
+        onClick={() => actions.onDelete(session)}
+      />
+      <MoreActions
+        session={session}
+        isActive={isActive}
+        presetPending={presetPending}
+        actions={actions}
+      />
+    </div>
   )
 }
 
@@ -55,7 +82,9 @@ export function SessionsTable({ sessions, activeSessionId, presetPendingId, acti
             <TableHead className="text-right">Kriteria</TableHead>
             <TableHead className="text-right">Alternatif</TableHead>
             <TableHead>Dibuat</TableHead>
-            <TableHead className="text-right">Aksi</TableHead>
+            <TableHead>
+              <span className="sr-only">Aksi</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -81,7 +110,7 @@ export function SessionsTable({ sessions, activeSessionId, presetPendingId, acti
                 <TableCell className="text-muted-foreground">
                   {fmtDate(session.created_at)}
                 </TableCell>
-                <TableCell className="min-w-[300px] whitespace-normal">
+                <TableCell>
                   <SessionActions
                     session={session}
                     isActive={isActive}

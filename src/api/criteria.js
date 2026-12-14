@@ -1,35 +1,36 @@
 import { supabase } from '@/lib/supabase'
-import { blankToNull } from '@/lib/utils'
+import { cleanRow } from '@/lib/utils'
 import { throwIfError } from '@/api/errors'
 
 const CRITERION_COLUMNS = 'id, session_id, code, name, unit, type, description, position'
 
-function toRow(input) {
-  return {
-    code: input.code.trim(),
-    name: input.name.trim(),
-    unit: blankToNull(input.unit),
-    type: input.type,
-    description: blankToNull(input.description),
-  }
-}
-
 export async function createCriterion(sessionId, input, position) {
   const { data, error } = await supabase
     .from('criteria')
-    .insert({ ...toRow(input), session_id: sessionId, position })
+    .insert({ ...cleanRow(input), session_id: sessionId, position })
     .select(CRITERION_COLUMNS)
     .single()
   throwIfError(error)
   return data
 }
 
-export async function updateCriterion(id, input) {
-  const { error } = await supabase.from('criteria').update(toRow(input)).eq('id', id)
+export async function createCriteriaMany(sessionId, inputs, startPosition) {
+  const rows = inputs.map((input, index) => ({
+    ...cleanRow(input),
+    session_id: sessionId,
+    position: startPosition + index,
+  }))
+  const { data, error } = await supabase.from('criteria').insert(rows).select(CRITERION_COLUMNS)
+  throwIfError(error)
+  return data
+}
+
+export async function updateCriterion(id, patch) {
+  const { error } = await supabase.from('criteria').update(cleanRow(patch)).eq('id', id)
   throwIfError(error)
 }
 
-export async function deleteCriterion(id) {
-  const { error } = await supabase.from('criteria').delete().eq('id', id)
+export async function deleteCriteriaMany(ids) {
+  const { error } = await supabase.from('criteria').delete().in('id', ids)
   throwIfError(error)
 }

@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary:
           "bg-panel text-ink hover:bg-border",
         ghost:
-          "text-body hover:bg-panel hover:text-ink",
+          "text-body hover:bg-brand-50 hover:text-brand-800",
         link: "text-brand-700 underline-offset-4 hover:underline",
         "icon-circle":
           "border border-border-strong bg-card text-ink hover:bg-panel",

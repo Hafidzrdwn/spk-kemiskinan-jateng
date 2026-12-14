@@ -25,3 +25,31 @@ export function maxLengthError(value, max, message) {
 export function hasErrors(errors) {
   return Object.values(errors).some(Boolean)
 }
+
+export const UNIT_MAX = 50
+export const MAX_CRITERIA = 10
+
+export function unitError(unit) {
+  return maxLengthError(unit, UNIT_MAX, 'Satuan maksimal 50 karakter.')
+}
+
+export function descriptionError(description) {
+  return maxLengthError(description, DESCRIPTION_MAX, 'Deskripsi maksimal 1000 karakter.')
+}
+
+const FIELD_RULES = {
+  code: codeError,
+  name: nameError,
+  unit: unitError,
+  description: descriptionError,
+}
+
+export function fieldError(field, value) {
+  return FIELD_RULES[field]?.(value) ?? null
+}
+
+export function fieldErrors(values) {
+  return Object.fromEntries(
+    Object.entries(values).map(([field, value]) => [field, fieldError(field, value)]),
+  )
+}

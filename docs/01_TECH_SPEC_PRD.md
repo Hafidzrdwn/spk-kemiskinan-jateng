@@ -141,16 +141,20 @@ src/
   index.css                  Tailwind v4 + token DESIGN.md
   data/bps_jateng_2025.json  salinan persis dari docs/data
   lib/
-    supabase.js  utils.js (cn)  format.js  csv.js  workflow.js  inspectors.js  glossary.js  judgement.js
+    supabase.js  utils.js (cn, nextCode, nextPosition)  validation.js  bulkText.js  format.js  csv.js
+    workflow.js  inspectors.js  glossary.js  judgement.js
     calc/ahp.js  calc/topsis.js
   api/
     errors.js  sessions.js  bundle.js  criteria.js  alternatives.js  assessments.js  comparisons.js  preset.js
   hooks/
     useActiveSession.jsx  useSessions.js  useSessionBundle.js  useWorkflow.js  useDocumentTitle.js
+    useRefreshSession.js  useDialogTarget.js  useRowSelection.js
   components/
     ui/                      hasil shadcn (jangan diedit selain styling yang diminta DESIGN.md)
     layout/   AppLayout.jsx  AppSidebar.jsx  Topbar.jsx  SessionCard.jsx
     common/   PageHeader.jsx  EmptyState.jsx  StatCard.jsx  StatusPill.jsx  ConfirmDialog.jsx  SearchInput.jsx  SectionCard.jsx  StepHeader.jsx
+              FormField.jsx  FormDialogBody.jsx  TruncatedText.jsx  TypeBadge.jsx  IconAction.jsx  InlineEditCell.jsx
+              SelectionBar.jsx  BulkAddDialog.jsx  LoadingButton.jsx
     gate/     StageGate.jsx  LockedPanel.jsx
     calc/     Latex.jsx  InspectProvider.jsx  InspectCell.jsx  InspectDialog.jsx  TermHeader.jsx
     charts/   PillBarChart.jsx  HalfGauge.jsx  RankBarChart.jsx
@@ -158,7 +162,7 @@ src/
     DashboardPage.jsx  SessionsPage.jsx  CriteriaPage.jsx  AlternativesPage.jsx
     AssessmentsPage.jsx  AhpPage.jsx  TopsisPage.jsx  RankingPage.jsx  GlossaryPage.jsx  NotFoundPage.jsx
     (komponen yang hanya dipakai satu halaman boleh berada di folder pages/<nama>/)
-tests/unit/                  ahp.test.js  topsis.test.js  format.test.js  csv.test.js  workflow.test.js
+tests/unit/                  ahp.test.js  topsis.test.js  format.test.js  csv.test.js  workflow.test.js  utils.test.js  bulkText.test.js
 e2e/                         flow.spec.js  gating.spec.js  helpers.js  screenshots/ (dihasilkan, di-gitignore)
 playwright.config.js  vite.config.js  jsconfig.json  components.json  vercel.json  .env.example  .prettierrc
 ```
@@ -533,8 +537,8 @@ export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.m
 | `errors.js` | `toUserMessage(error)`: `23505` → "Kode atau nama sudah dipakai di session ini.", `23514` → "Data tidak memenuhi aturan isian.", kegagalan jaringan → "Gagal terhubung ke database. Periksa koneksi internet lalu coba lagi.", lainnya → "Terjadi kesalahan. Coba lagi." |
 | `sessions.js` | `listSessions()` memakai `select('id, name, description, created_at, criteria(count), alternatives(count)')` urut `created_at` menurun. `createSession(input)`, `updateSession(id, input)`, `deleteSession(id)` |
 | `bundle.js` | `fetchBundle(sessionId)` → `{ criteria, alternatives, assessments, comparisons }` dari 4 query paralel, kriteria dan alternatif urut `position` lalu `id` |
-| `criteria.js` | `createCriterion(sessionId, input, position)`, `updateCriterion(id, input)`, `deleteCriterion(id)` |
-| `alternatives.js` | `createAlternative(sessionId, input, position)`, `updateAlternative(id, input)`, `deleteAlternative(id)` |
+| `criteria.js` | `createCriterion(sessionId, input, position)`, `createCriteriaMany(sessionId, inputs, startPosition)` (satu insert untuk banyak baris), `updateCriterion(id, patch)` (hanya kolom yang dikirim), `deleteCriteriaMany(ids)` (`.in('id', ids)`) |
+| `alternatives.js` | `createAlternative(sessionId, input, position)`, `createAlternativesMany(sessionId, inputs, startPosition)`, `updateAlternative(id, patch)`, `deleteAlternativesMany(ids)` |
 | `assessments.js` | `saveCell({ sessionId, alternativeId, criterionId, value })` (value null → hapus baris, selain itu upsert `onConflict: 'alternative_id,criterion_id'`), `upsertCells(rows)` |
 | `comparisons.js` | `saveComparisons(sessionId, items)`: upsert `onConflict: 'row_criterion_id,col_criterion_id'` untuk seluruh pasangan |
 | `preset.js` | `validateDataset(dataset)`, `loadPreset(sessionId, dataset)` (Bagian 6.2) |
@@ -669,19 +673,21 @@ Tampilan mengikuti `DESIGN.md`. Bagian ini mengatur **isi**. Semua teks UI berba
 
 ### 12.3 Manajemen Session
 - Tabel: nama, deskripsi, jumlah kriteria, jumlah alternatif, tanggal dibuat, badge "Aktif".
-- Aksi baris: Aktifkan, Ubah (Dialog), Hapus (ConfirmDialog yang menyebut nama session dan menjelaskan seluruh datanya ikut terhapus), dan **Muat preset BPS Jateng 2025** hanya pada session kosong.
-- Tombol "Buat session" (Dialog: nama, deskripsi, checkbox "Langsung isi dengan data BPS Jateng 2025"). Session baru otomatis menjadi aktif dan pengguna diarahkan ke Dashboard.
+- Aksi baris: tombol ikon **Ubah** (Dialog) dan **Hapus** (ConfirmDialog yang menyebut nama session dan menjelaskan seluruh datanya ikut terhapus) selalu terlihat. Tombol titik tiga "Aksi lain" membuka menu berisi **Aktifkan** (hanya session yang tidak aktif) dan **Muat preset BPS Jateng 2025** (hanya session kosong). Tanpa isi menu, tombol titik tiga disembunyikan tetapi tempatnya tetap.
+- Tombol "Buat session" (Dialog: nama, deskripsi, checkbox "Langsung isi dengan data BPS Jateng 2025"). Pengguna tetap di Manajemen Session. Jika belum ada session aktif, session baru langsung aktif. Jika sudah ada, session aktif tidak berubah dan toast "Session dibuat." memiliki tombol **Aktifkan**.
 - Menghapus session yang sedang aktif mengosongkan session aktif.
 
 ### 12.4 Kriteria
 - Indikator "{n} kriteria · minimal 3, maksimal 10".
-- Tabel: kode, nama, satuan, jenis (badge Benefit/Cost), deskripsi (dipotong, tooltip untuk teks lengkap).
-- Dialog tambah/ubah: kode (terisi otomatis `C{angka terbesar + 1}` lewat fungsi kecil `nextCode(prefix, codes)` di `src/lib/utils.js`, dipakai juga oleh Alternatif dan impor CSV), nama, satuan, jenis (Select Benefit/Cost dengan penjelasan singkat), deskripsi. Tombol tambah nonaktif pada 10 kriteria dengan keterangan.
-- Hapus: ConfirmDialog yang memperingatkan nilai matriks dan perbandingan AHP terkait ikut terhapus.
+- Tabel: checkbox, kode, nama, satuan, jenis (badge Benefit/Cost), deskripsi (dipotong, tooltip untuk teks lengkap), ikon hapus.
+- **Edit inline** (`InlineEditCell`): klik sel kode, nama, satuan, atau deskripsi → input. Enter atau blur menyimpan, Escape membatalkan. Error validasi atau database tampil di bawah sel. Jenis berupa Select yang langsung tersimpan saat diganti.
+- **Baris tambah inline** di bawah tabel: kode (terisi otomatis `C{angka terbesar + 1}` lewat `nextCode(prefix, codes)` di `src/lib/utils.js`, dipakai juga oleh Alternatif dan impor CSV), nama, satuan, jenis (default Benefit), deskripsi. Enter atau tombol "Tambah" menyimpan, baris kosong lagi dengan kode berikutnya. Pada 10 kriteria baris diganti keterangan "Batas 10 kriteria sudah tercapai."
+- **Tambah banyak** (`BulkAddDialog`): textarea satu baris per kriteria, format `Nama` atau `Kode;Nama;Satuan;Jenis` (pemisah titik koma atau tab), diparse `src/lib/bulkText.js`, pratinjau status tiap baris, simpan sekaligus hanya jika tanpa error.
+- **Hapus**: ikon per baris atau checkbox + "Hapus terpilih". ConfirmDialog memperingatkan nilai matriks dan perbandingan AHP terkait ikut terhapus.
 
 ### 12.5 Alternatif
-- Indikator "{n} alternatif · minimal 2". Input cari (kode/nama). Tabel: kode, nama, deskripsi.
-- Dialog tambah/ubah (kode otomatis `A{angka terbesar + 1}`), hapus dengan peringatan nilai matriks ikut terhapus.
+- Indikator "{n} alternatif · minimal 2". Input cari (kode/nama). Tabel: checkbox, kode, nama, deskripsi, ikon hapus.
+- Edit inline, baris tambah inline (kode otomatis `A{angka terbesar + 1}`), tambah banyak (format `Nama` atau `Kode;Nama;Deskripsi`), dan hapus satu atau banyak, sama dengan Kriteria. Hapus memperingatkan nilai matriks ikut terhapus.
 
 ### 12.6 Matriks Penilaian
 - Progres "{terisi} / {total} sel terisi" + bar.
@@ -842,8 +848,8 @@ Catatan: spec versi sebelumnya salah menulis peringkat kasus ini. Nilai di atas 
 - `playwright.config.js`: `testDir: 'e2e'`, `workers: 1`, `fullyParallel: false`, `retries: 0`, `timeout: 120000`, `use: { baseURL: 'http://localhost:5173', headless: false, launchOptions: { slowMo: 400 }, viewport: { width: 1440, height: 900 }, trace: 'retain-on-failure' }`, project `chromium` (`devices['Desktop Chrome']`), `webServer: { command: 'npm run dev', url: 'http://localhost:5173', reuseExistingServer: true }`. Muat `.env` dengan `import 'dotenv/config'`.
 - `e2e/helpers.js`: `snap(page, testName, label)` menyimpan screenshot full page ke `e2e/screenshots/<testName>/<NN>-<label>.png` (NN bertambah otomatis). `cleanupE2eSessions()` menghapus semua session dengan nama berawalan `E2E ` lewat supabase-js (dipanggil `beforeAll` dan `afterAll`).
 - Pakai locator berbasis role/label/teks. `data-testid` hanya untuk: `ahp-cr`, `matrix-progress`, `cell-<kodeAlt>-<kodeKrit>`, `rank-row-<peringkat>`.
-- **`flow.spec.js`** (alur demo): Dashboard kosong → buat session `E2E Demo <timestamp>` dengan centang preset → Dashboard menampilkan Peringkat 1 Kab. Brebes → Kriteria 5 baris, C5 Cost → Alternatif 35, cari "Pekalongan" tersisa 2 → Matriks "175 / 175 sel terisi" → AHP: CR `0,0153`, status Konsisten, klik bobot C3 membuka modal berisi `0,4162` → TOPSIS Langkah 7: V Brebes `0,9787`, hover menampilkan tooltip rumus, klik membuka modal → Ranking: baris 1 Kab. Brebes, baris 35 Kota Salatiga `0,0743`. Screenshot di setiap langkah.
-- **`gating.spec.js`**: buat session `E2E Gating <timestamp>` kosong → Matriks dan TOPSIS terkunci → tambah 3 kriteria dan 2 alternatif lewat dialog → isi 6 sel lewat edit langsung → simpan AHP semua `1` → TOPSIS terbuka → ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR → kembalikan semua `1` → terbuka lagi. Screenshot di setiap langkah.
+- **`flow.spec.js`** (alur demo): Dashboard kosong → buat session `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong) → buka Dashboard lewat sidebar, Peringkat 1 Kab. Brebes → Kriteria 5 baris, C5 Cost → Alternatif 35, cari "Pekalongan" tersisa 2 → Matriks "175 / 175 sel terisi" → AHP: CR `0,0153`, status Konsisten, klik bobot C3 membuka modal berisi `0,4162` → TOPSIS Langkah 7: V Brebes `0,9787`, hover menampilkan tooltip rumus, klik membuka modal → Ranking: baris 1 Kab. Brebes, baris 35 Kota Salatiga `0,0743`. Screenshot di setiap langkah.
+- **`gating.spec.js`**: buat session `E2E Gating <timestamp>` kosong → Matriks dan TOPSIS terkunci → tambah 3 kriteria dan 2 alternatif lewat baris tambah inline → isi 6 sel lewat edit langsung → simpan AHP semua `1` → TOPSIS terbuka → ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR → kembalikan semua `1` → terbuka lagi. Screenshot di setiap langkah.
 - Jika tes gagal: perbaiki **kode aplikasi**, bukan tes. Tes hanya boleh diubah jika bertentangan dengan spec, dan itu harus ditanyakan dulu.
 
 ---
@@ -861,7 +867,7 @@ Catatan: spec versi sebelumnya salah menulis peringkat kasus ini. Nilai di atas 
 - Deploy Vercel bisa diakses dan memakai env yang benar.
 
 **Skrip demo EAS (±8 menit)**
-1. Manajemen Session → buat `Demo Final` + centang data BPS Jateng 2025.
+1. Manajemen Session → buat `Demo Final` + centang data BPS Jateng 2025, lalu aktifkan (otomatis jika belum ada session aktif).
 2. Dashboard: progres 6 tahap selesai, Peringkat 1 Kab. Brebes, bobot kriteria.
 3. Kriteria dan Alternatif: 5 kriteria (4 benefit, 1 cost), 35 alternatif.
 4. Matriks Penilaian: `175 / 175 sel terisi`, tunjukkan ekspor CSV.

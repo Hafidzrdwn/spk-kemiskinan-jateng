@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Layers, Plus } from 'lucide-react'
-import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { loadPreset } from '@/api/preset'
 import { createSession, deleteSession, updateSession } from '@/api/sessions'
@@ -66,8 +65,10 @@ function useSessionMutations() {
 
   const preset = useMutation({
     mutationFn: (sessionId) => loadPreset(sessionId, dataset),
-    onSuccess: () => toast.success('Data BPS Jateng 2025 berhasil dimuat.'),
-    onError: (error) => toast.error(error.message),
+    onMutate: () => ({ toastId: toast.loading('Memuat data BPS Jateng 2025.') }),
+    onSuccess: (_, __, { toastId }) =>
+      toast.success('Data BPS Jateng 2025 berhasil dimuat.', { id: toastId }),
+    onError: (error, _, context) => toast.error(error.message, { id: context?.toastId }),
     onSettled: (_, __, sessionId) =>
       Promise.all([
         invalidateSessions(),
@@ -80,7 +81,6 @@ function useSessionMutations() {
 
 export function SessionsPage() {
   useDocumentTitle('Manajemen Session')
-  const navigate = useNavigate()
   const { activeSessionId, setActiveSessionId } = useActiveSession()
   const sessionsQuery = useSessions()
   const mutations = useSessionMutations()
@@ -90,19 +90,22 @@ export function SessionsPage() {
   const editing = formDialog.target
   const sessions = sessionsQuery.data ?? []
 
+  function announceCreated(session) {
+    if (!activeSessionId) {
+      setActiveSessionId(session.id)
+      toast.success('Session dibuat dan langsung aktif.')
+      return
+    }
+    toast.success('Session dibuat.', {
+      action: { label: 'Aktifkan', onClick: () => handleActivate(session) },
+    })
+  }
+
   async function handleCreate({ withPreset, ...input }) {
     const session = await mutations.create.mutateAsync(input)
-    toast.success('Session dibuat.')
-    setActiveSessionId(session.id)
     formDialog.close()
-    if (withPreset) {
-      try {
-        await mutations.preset.mutateAsync(session.id)
-      } catch {
-        return
-      }
-    }
-    navigate('/dashboard')
+    announceCreated(session)
+    if (withPreset) mutations.preset.mutate(session.id)
   }
 
   async function handleUpdate(input) {

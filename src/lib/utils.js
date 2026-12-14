@@ -30,3 +30,14 @@ export function fieldProps(id, error) {
 export function nextPosition(items) {
   return items.reduce((max, item) => Math.max(max, item.position), 0) + 1
 }
+
+const TRIMMED_FIELDS = ['code', 'name', 'type']
+
+export function cleanRow(input) {
+  return Object.fromEntries(
+    Object.entries(input).map(([field, value]) => [
+      field,
+      TRIMMED_FIELDS.includes(field) ? value.trim() : blankToNull(value),
+    ]),
+  )
+}

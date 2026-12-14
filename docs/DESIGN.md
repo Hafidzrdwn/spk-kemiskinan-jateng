@@ -119,10 +119,12 @@ Setiap komponen di bawah ini satu file di `src/components/common`, `layout`, `ga
 |--------|------|
 | `default` (utama) | bg `brand-800`, teks putih, radius pill, tinggi 40, padding 20, hover `brand-900`. Ikon kiri 16 px. Contoh: "Buat session", "Hitung dan simpan" |
 | `outline` | bg putih, border 1,5 px `brand-800`, teks `brand-800`, hover bg `brand-50`. Contoh: "Impor CSV" |
-| `ghost` | transparan, teks `text`, hover bg `panel` |
+| `ghost` | transparan, teks `text`, hover bg `brand-50` + teks `brand-800` (cukup kontras di atas kartu putih) |
 | `destructive` | bg `danger teks`, teks putih. Hanya di konfirmasi hapus |
 | `icon-circle` | lingkaran 36 px, border `border-strong`, ikon `ArrowUpRight` 16 px. Di kartu hero: bg putih, ikon `brand-900` |
 | `sm` | tinggi 32, padding 14, teks 13 (aksi kecil di kartu, mis. "+ Tambah") |
+| Memuat (`LoadingButton`) | Setiap tombol yang memicu proses ke API atau proses lain yang butuh waktu: spinner `Loader2` 16 px berputar menggantikan ikon kiri (atau muncul di kiri label jika tanpa ikon), tombol nonaktif, label tetap. Berlaku juga untuk tombol konfirmasi hapus dan `IconAction`. "Coba lagi" tidak perlu spinner karena area datanya langsung kembali ke skeleton. Select yang menyimpan langsung: nonaktif + spinner di trigger. Proses panjang tanpa tombol yang terlihat (mis. memuat preset) memakai toast memuat yang lalu diganti toast hasil |
+| `IconAction` | tombol ikon 32 px, radius pill, ikon 16 px `muted`, tooltip teks berisi nama aksi. Hover: bg `brand-50` + ikon `brand-800`. Varian bahaya (Hapus): hover bg `danger latar` + ikon `danger teks`. Dipakai untuk aksi baris tabel (Ubah, Hapus, Aksi lain) |
 
 ### 6.2 Kartu
 - **SectionCard**: bg `card`, radius 20, border, padding 20. Baris judul: judul kartu kiri + aksi kecil kanan (tombol `outline sm`).
@@ -179,6 +181,13 @@ Baris: lingkaran 28 px bg `brand-800` berisi nomor (putih, 13 bobot 600) · judu
 - **Skeleton**: bg `panel` dengan animasi pulse lembut, radius mengikuti komponen aslinya.
 - **Toast (sonner)**: putih, radius 16, border, bayangan popover, ikon status sesuai warna status.
 - **Progress bar**: tinggi 8, radius pill, track `panel`, isi `brand-600`. Teks progres di kiri atas ("150 / 175 sel terisi").
+
+### 6.12 Menu, edit inline, dan pilihan baris
+- **Dropdown menu** (shadcn `dropdown-menu`): kartu putih radius 14, border, bayangan popover, padding 4. Item tinggi 36, radius 8, padding 10, teks 14 `text`, ikon kiri 16 px `muted`. Hover/fokus: bg `brand-50`, teks `brand-800`. Pemicu: `IconAction` dengan ikon `MoreHorizontal`.
+- **InlineEditCell** (sel teks tabel): diam seperti teks biasa dengan radius 8, hover outline 1 px `brand-200` dan cursor text. Edit, kosong, error, dan menyimpan mengikuti 6.7. Sel kosong opsional tampil "Tidak ada" `subtle` (bukan latar peringatan).
+- **Baris tambah inline**: baris terakhir tabel, bg `panel` 50%, input tinggi 36 di setiap kolom, tombol `default sm` "Tambah" di kolom aksi. Error tampil di bawah input (12 px `danger`).
+- **Pilihan baris**: kolom checkbox selebar 44 px. Baris terpilih bg `brand-50`. `SelectionBar` muncul di atas tabel saat ada baris terpilih: bg `brand-50`, radius 14, padding `8px 12px`, teks "{n} dipilih" bobot 600 `brand-800`, tombol `ghost sm` "Batal pilih" dan tombol `sm` berwarna `danger` "Hapus terpilih".
+- **BulkAddDialog**: Dialog lebar 720. Textarea monospace tinggi 160, contoh format di bawahnya (caption `muted`), tabel pratinjau maks tinggi 280 dengan scroll, status tiap baris memakai `StatusPill` (`success` "Siap", `danger` berisi pesan error).
 
 ---
 

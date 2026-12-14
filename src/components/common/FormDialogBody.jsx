@@ -1,6 +1,7 @@
 import { CircleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import { LoadingButton } from '@/components/common/LoadingButton'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
@@ -34,9 +35,9 @@ export function FormDialogBody({ title, description, pending, onSubmit, onCancel
         <Button type="button" variant="ghost" onClick={onCancel} disabled={pending}>
           Batal
         </Button>
-        <Button type="submit" disabled={pending}>
+        <LoadingButton type="submit" pending={pending}>
           Simpan
-        </Button>
+        </LoadingButton>
       </DialogFooter>
     </form>
   )
