@@ -185,9 +185,8 @@ Baris: lingkaran 28 px bg `brand-800` berisi nomor (putih, 13 bobot 600) · judu
 ### 6.12 Menu, edit inline, dan pilihan baris
 - **Dropdown menu** (shadcn `dropdown-menu`): kartu putih radius 14, border, bayangan popover, padding 4. Item tinggi 36, radius 8, padding 10, teks 14 `text`, ikon kiri 16 px `muted`. Hover/fokus: bg `brand-50`, teks `brand-800`. Pemicu: `IconAction` dengan ikon `MoreHorizontal`.
 - **InlineEditCell** (sel teks tabel): diam seperti teks biasa dengan radius 8, hover outline 1 px `brand-200` dan cursor text. Edit, kosong, error, dan menyimpan mengikuti 6.7. Sel kosong opsional tampil "Tidak ada" `subtle` (bukan latar peringatan).
-- **Baris tambah inline**: baris terakhir tabel, bg `panel` 50%, input tinggi 36 di setiap kolom, tombol `default sm` "Tambah" di kolom aksi. Error tampil di bawah input (12 px `danger`).
+- **DraftRows** (baris input baru): baru muncul setelah tombol "Tambah ..." di header diklik. Baris di bawah data tersimpan, bg `panel` 50%, input tinggi 36 di setiap kolom, di kolom aksi `IconAction` "Tambah baris" (`Plus`) dan "Hapus baris" (`X`, varian bahaya). Error tampil di bawah input (11 px `danger`). Baris penutup berisi error database (jika ada), tombol `ghost sm` "Batal" dan `LoadingButton sm` "Simpan {n} ..." rata kanan.
 - **Pilihan baris**: kolom checkbox selebar 44 px. Baris terpilih bg `brand-50`. `SelectionBar` muncul di atas tabel saat ada baris terpilih: bg `brand-50`, radius 14, padding `8px 12px`, teks "{n} dipilih" bobot 600 `brand-800`, tombol `ghost sm` "Batal pilih" dan tombol `sm` berwarna `danger` "Hapus terpilih".
-- **BulkAddDialog**: Dialog lebar 720. Textarea monospace tinggi 160, contoh format di bawahnya (caption `muted`), tabel pratinjau maks tinggi 280 dengan scroll, status tiap baris memakai `StatusPill` (`success` "Siap", `danger` berisi pesan error).
 
 ---
 

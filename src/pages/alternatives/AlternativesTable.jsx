@@ -1,6 +1,6 @@
 import { Trash2 } from 'lucide-react'
+import { DraftRows } from '@/components/common/DraftRows'
 import { IconAction } from '@/components/common/IconAction'
-import { InlineAddRow } from '@/components/common/InlineAddRow'
 import { InlineEditCell } from '@/components/common/InlineEditCell'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -11,15 +11,15 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { fieldError, fieldErrors } from '@/lib/validation'
+import { fieldError } from '@/lib/validation'
 
-const ADD_FIELDS = [
+const DRAFT_FIELDS = [
   { key: 'code', label: 'Kode', className: 'w-[112px]' },
   { key: 'name', label: 'Nama', className: 'min-w-[260px]' },
   { key: 'description', label: 'Deskripsi', className: 'w-full max-w-0' },
 ]
 
-const COLUMN_COUNT = ADD_FIELDS.length + 2
+const COLUMN_COUNT = DRAFT_FIELDS.length + 2
 
 function AlternativeRow({ alternative, selection, onUpdate, onDelete }) {
   const selected = selection.isSelected(alternative.id)
@@ -76,7 +76,7 @@ export function AlternativesTable({
   selection,
   onUpdate,
   onDelete,
-  addRow,
+  draftRows,
 }) {
   return (
     <div className="overflow-hidden rounded-table border">
@@ -100,11 +100,11 @@ export function AlternativesTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {alternatives.length === 0 && (
+          {alternatives.length === 0 && (isFiltered || draftRows.drafts.rows.length === 0) && (
             <MessageRow>
               {isFiltered
                 ? 'Tidak ada alternatif yang cocok.'
-                : 'Belum ada alternatif. Isi baris di bawah atau pakai Tambah banyak.'}
+                : 'Belum ada alternatif. Klik Tambah alternatif untuk mulai.'}
             </MessageRow>
           )}
           {alternatives.map((alternative) => (
@@ -116,13 +116,7 @@ export function AlternativesTable({
               onDelete={onDelete}
             />
           ))}
-          <InlineAddRow
-            fields={ADD_FIELDS}
-            defaults={{ code: addRow.nextCode, name: '', description: '' }}
-            validate={fieldErrors}
-            onSubmit={addRow.onSubmit}
-            focusKey="name"
-          />
+          <DraftRows fields={DRAFT_FIELDS} focusKey="name" itemLabel="alternatif" {...draftRows} />
         </TableBody>
       </Table>
     </div>

@@ -1,8 +1,8 @@
 import { Loader2, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { DraftRows } from '@/components/common/DraftRows'
 import { IconAction } from '@/components/common/IconAction'
-import { InlineAddRow } from '@/components/common/InlineAddRow'
 import { InlineEditCell } from '@/components/common/InlineEditCell'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -21,7 +21,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { fieldError, fieldErrors } from '@/lib/validation'
+import { fieldError } from '@/lib/validation'
 
 const TYPE_OPTIONS = [
   { value: 'benefit', label: 'Benefit' },
@@ -33,7 +33,7 @@ const TYPE_HINTS = {
   cost: 'Cost: Makin kecil nilainya, makin diprioritaskan.',
 }
 
-const ADD_FIELDS = [
+const DRAFT_FIELDS = [
   { key: 'code', label: 'Kode', className: 'w-[112px]' },
   { key: 'name', label: 'Nama', className: 'min-w-[220px]' },
   { key: 'unit', label: 'Satuan', className: 'min-w-[140px]' },
@@ -41,7 +41,7 @@ const ADD_FIELDS = [
   { key: 'description', label: 'Deskripsi', className: 'w-full max-w-0' },
 ]
 
-const COLUMN_COUNT = ADD_FIELDS.length + 2
+const COLUMN_COUNT = DRAFT_FIELDS.length + 2
 
 function TypeSelect({ criterion, onUpdate }) {
   const [saving, setSaving] = useState(false)
@@ -122,7 +122,7 @@ function CriterionRow({ criterion, selection, onUpdate, onDelete }) {
   )
 }
 
-export function CriteriaTable({ criteria, selection, onUpdate, onDelete, addRow }) {
+export function CriteriaTable({ criteria, selection, onUpdate, onDelete, draftRows }) {
   return (
     <div className="overflow-hidden rounded-table border">
       <Table>
@@ -147,10 +147,10 @@ export function CriteriaTable({ criteria, selection, onUpdate, onDelete, addRow 
           </TableRow>
         </TableHeader>
         <TableBody>
-          {criteria.length === 0 && (
+          {criteria.length === 0 && draftRows.drafts.rows.length === 0 && (
             <TableRow className="hover:bg-transparent">
               <TableCell colSpan={COLUMN_COUNT} className="py-6 text-center text-muted-foreground">
-                Belum ada kriteria. Isi baris di bawah atau pakai Tambah banyak.
+                Belum ada kriteria. Klik Tambah kriteria untuk mulai.
               </TableCell>
             </TableRow>
           )}
@@ -163,27 +163,7 @@ export function CriteriaTable({ criteria, selection, onUpdate, onDelete, addRow 
               onDelete={onDelete}
             />
           ))}
-          {addRow.isFull ? (
-            <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={COLUMN_COUNT} className="py-4 text-center text-muted-foreground">
-                Batas 10 kriteria sudah tercapai.
-              </TableCell>
-            </TableRow>
-          ) : (
-            <InlineAddRow
-              fields={ADD_FIELDS}
-              defaults={{
-                code: addRow.nextCode,
-                name: '',
-                unit: '',
-                type: 'benefit',
-                description: '',
-              }}
-              validate={fieldErrors}
-              onSubmit={addRow.onSubmit}
-              focusKey="name"
-            />
-          )}
+          <DraftRows fields={DRAFT_FIELDS} focusKey="name" itemLabel="kriteria" {...draftRows} />
         </TableBody>
       </Table>
     </div>

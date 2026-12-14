@@ -7,7 +7,8 @@ Mengisi matriks secara massal lewat CSV yang rapi dibuka di Excel berlocale Indo
 
 ## 2. Ruang lingkup
 Masuk: `src/lib/csv.js` (fungsi murni), tombol Unduh template, Ekspor CSV, Impor CSV, dialog impor, dialog pratinjau, terapkan.
-Tidak masuk: impor kriteria, impor perbandingan AHP, ekspor hasil (out of scope), format Excel `.xlsx`.
+Masuk (tambahan 2026-12-14): Impor CSV dan Unduh template di halaman Kriteria dan Alternatif (tech spec 11, bagian CSV Kriteria dan Alternatif). Detail kontrak, teks, dan AC ditulis saat Prompt 10.
+Tidak masuk: impor perbandingan AHP, ekspor hasil (out of scope), format Excel `.xlsx`.
 
 ## 3. File yang dibuat atau diubah
 `src/lib/csv.js`, `tests/unit/csv.test.js`, `src/pages/AssessmentsPage.jsx`, `src/pages/assessments/{ImportDialog,ImportPreviewDialog}.jsx`.
@@ -30,7 +31,7 @@ Bentuk `rows` hasil `parseCsv`: `{ line, status: 'new' \| 'update', alternativeI
 - Pencocokan baris persis tech spec 11 (aturan 1 sampai 6). Kode otomatis `A{angka terbesar + 1}` memakai `nextCode`, bertambah untuk setiap alternatif baru dalam satu file.
 - **(usulan)** Kode baru di file divalidasi pola `^[A-Za-z0-9_-]{1,10}$` dan nama 1 sampai 150 karakter sebelum Terapkan.
 - Lebih dari 1000 baris data → satu error dan tidak ada `rows`.
-- Terapkan hanya aktif bila `errors` kosong dan `rows` tidak kosong: `createAlternative` untuk setiap baris `new` (position berurutan dari `max + 1`) → `upsertCells` → invalidate `['bundle', id]` dan `['sessions']` → toast. Jika `upsertCells` gagal setelah alternatif dibuat, tampilkan error dan biarkan alternatif tersebut.
+- Terapkan hanya aktif bila `errors` kosong dan `rows` tidak kosong: `createAlternativesMany` untuk semua baris `new` (position berurutan dari `max + 1`) → `upsertCells` → invalidate `['bundle', id]` dan `['sessions']` → toast. Jika `upsertCells` gagal setelah alternatif dibuat, tampilkan error dan biarkan alternatif tersebut.
 - Template: header + satu baris per alternatif (kode, nama, nilai kosong). Nama file `template_matriks_<slug-session>.csv`. Ekspor: sama dengan nilai saat ini, `matriks_<slug-session>.csv`. Unduhan lewat Blob di komponen halaman.
 - **(usulan)** Tombol CSV tetap tampil walau belum ada alternatif (impor upsert bisa mengisi session kosong). "Ekspor CSV" nonaktif jika belum ada alternatif. `EmptyState` matriks tetap tampil di bawahnya.
 - Ekspor lalu impor ulang file yang sama tidak mengubah data.
@@ -76,3 +77,4 @@ Semua teks selain "Error nilai" bertanda **(usulan)**.
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Atas keputusan pengguna: cakupan ditambah impor CSV dan template untuk Kriteria dan Alternatif (kode sama diperbarui, kode baru ditambah). Pembuatan alternatif baru memakai `createAlternativesMany`.

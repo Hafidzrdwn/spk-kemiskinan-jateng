@@ -4,16 +4,6 @@ import { throwIfError } from '@/api/errors'
 
 const CRITERION_COLUMNS = 'id, session_id, code, name, unit, type, description, position'
 
-export async function createCriterion(sessionId, input, position) {
-  const { data, error } = await supabase
-    .from('criteria')
-    .insert({ ...cleanRow(input), session_id: sessionId, position })
-    .select(CRITERION_COLUMNS)
-    .single()
-  throwIfError(error)
-  return data
-}
-
 export async function createCriteriaMany(sessionId, inputs, startPosition) {
   const rows = inputs.map((input, index) => ({
     ...cleanRow(input),

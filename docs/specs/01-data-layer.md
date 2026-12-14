@@ -44,8 +44,8 @@ Setiap `{ error }` dari Supabase dilempar sebagai `new Error(toUserMessage(error
 | `createSession(input)` | Session baru (`id, name, description, created_at`) |
 | `updateSession(id, input)` / `deleteSession(id)` | tidak ada |
 | `fetchBundle(sessionId)` | `Bundle`, 4 query paralel. Kriteria dan alternatif urut `position` lalu `id` |
-| `createCriterion(sessionId, input, position)` / `updateCriterion(id, input)` / `deleteCriterion(id)` | baris baru / tidak ada |
-| `createAlternative(sessionId, input, position)` / `updateAlternative(id, input)` / `deleteAlternative(id)` | baris baru / tidak ada |
+| `createCriteriaMany(sessionId, inputs, startPosition)` / `updateCriterion(id, patch)` / `deleteCriteriaMany(ids)` | baris-baris baru / tidak ada |
+| `createAlternativesMany(sessionId, inputs, startPosition)` / `updateAlternative(id, patch)` / `deleteAlternativesMany(ids)` | baris-baris baru / tidak ada |
 | `saveCell({ sessionId, alternativeId, criterionId, value })` | `value === null` menghapus baris, selain itu upsert `onConflict: 'alternative_id,criterion_id'` |
 | `upsertCells(rows)` | `rows: { sessionId, alternativeId, criterionId, value }[]`, satu upsert massal. Array kosong tidak memanggil database |
 | `saveComparisons(sessionId, items)` | `items: { rowCriterionId, colCriterionId, value }[]`, upsert `onConflict: 'row_criterion_id,col_criterion_id'` |
@@ -115,3 +115,4 @@ Tidak ada UI. Pesan error ditampilkan halaman lewat toast `sonner`.
 
 ## Riwayat perubahan
 - 2026-12-14 · Draft awal (Prompt 2).
+- 2026-12-14 · Mengikuti revisi spec 06 (disetujui pengguna): fungsi kriteria dan alternatif diganti versi banyak baris (`create*Many`, `delete*Many`) dan `update*` menerima patch sebagian.

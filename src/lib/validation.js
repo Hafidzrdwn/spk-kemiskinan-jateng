@@ -53,3 +53,19 @@ export function fieldErrors(values) {
     Object.entries(values).map(([field, value]) => [field, fieldError(field, value)]),
   )
 }
+
+export function draftErrors(drafts, existing, { checkName = false } = {}) {
+  const codes = new Set(existing.map((item) => item.code))
+  const names = new Set(existing.map((item) => item.name))
+
+  return drafts.map((values) => {
+    const errors = fieldErrors(values)
+    const code = values.code.trim()
+    const name = values.name.trim()
+    if (!errors.code && codes.has(code)) errors.code = `Kode ${code} sudah dipakai.`
+    if (checkName && !errors.name && names.has(name)) errors.name = `Nama ${name} sudah dipakai.`
+    codes.add(code)
+    names.add(name)
+    return errors
+  })
+}

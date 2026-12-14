@@ -141,20 +141,20 @@ src/
   index.css                  Tailwind v4 + token DESIGN.md
   data/bps_jateng_2025.json  salinan persis dari docs/data
   lib/
-    supabase.js  utils.js (cn, nextCode, nextPosition)  validation.js  bulkText.js  format.js  csv.js
+    supabase.js  utils.js (cn, nextCode, nextPosition)  validation.js  format.js  csv.js
     workflow.js  inspectors.js  glossary.js  judgement.js
     calc/ahp.js  calc/topsis.js
   api/
     errors.js  sessions.js  bundle.js  criteria.js  alternatives.js  assessments.js  comparisons.js  preset.js
   hooks/
     useActiveSession.jsx  useSessions.js  useSessionBundle.js  useWorkflow.js  useDocumentTitle.js
-    useRefreshSession.js  useDialogTarget.js  useRowSelection.js
+    useRefreshSession.js  useDialogTarget.js  useRowSelection.js  useDraftRows.js
   components/
     ui/                      hasil shadcn (jangan diedit selain styling yang diminta DESIGN.md)
     layout/   AppLayout.jsx  AppSidebar.jsx  Topbar.jsx  SessionCard.jsx
     common/   PageHeader.jsx  EmptyState.jsx  StatCard.jsx  StatusPill.jsx  ConfirmDialog.jsx  SearchInput.jsx  SectionCard.jsx  StepHeader.jsx
               FormField.jsx  FormDialogBody.jsx  TruncatedText.jsx  TypeBadge.jsx  IconAction.jsx  InlineEditCell.jsx
-              SelectionBar.jsx  BulkAddDialog.jsx  LoadingButton.jsx
+              SelectionBar.jsx  DraftRows.jsx  LoadingButton.jsx
     gate/     StageGate.jsx  LockedPanel.jsx
     calc/     Latex.jsx  InspectProvider.jsx  InspectCell.jsx  InspectDialog.jsx  TermHeader.jsx
     charts/   PillBarChart.jsx  HalfGauge.jsx  RankBarChart.jsx
@@ -162,7 +162,7 @@ src/
     DashboardPage.jsx  SessionsPage.jsx  CriteriaPage.jsx  AlternativesPage.jsx
     AssessmentsPage.jsx  AhpPage.jsx  TopsisPage.jsx  RankingPage.jsx  GlossaryPage.jsx  NotFoundPage.jsx
     (komponen yang hanya dipakai satu halaman boleh berada di folder pages/<nama>/)
-tests/unit/                  ahp.test.js  topsis.test.js  format.test.js  csv.test.js  workflow.test.js  utils.test.js  bulkText.test.js
+tests/unit/                  ahp.test.js  topsis.test.js  format.test.js  csv.test.js  workflow.test.js  utils.test.js
 e2e/                         flow.spec.js  gating.spec.js  helpers.js  screenshots/ (dihasilkan, di-gitignore)
 playwright.config.js  vite.config.js  jsconfig.json  components.json  vercel.json  .env.example  .prettierrc
 ```
@@ -537,8 +537,8 @@ export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.m
 | `errors.js` | `toUserMessage(error)`: `23505` → "Kode atau nama sudah dipakai di session ini.", `23514` → "Data tidak memenuhi aturan isian.", kegagalan jaringan → "Gagal terhubung ke database. Periksa koneksi internet lalu coba lagi.", lainnya → "Terjadi kesalahan. Coba lagi." |
 | `sessions.js` | `listSessions()` memakai `select('id, name, description, created_at, criteria(count), alternatives(count)')` urut `created_at` menurun. `createSession(input)`, `updateSession(id, input)`, `deleteSession(id)` |
 | `bundle.js` | `fetchBundle(sessionId)` → `{ criteria, alternatives, assessments, comparisons }` dari 4 query paralel, kriteria dan alternatif urut `position` lalu `id` |
-| `criteria.js` | `createCriterion(sessionId, input, position)`, `createCriteriaMany(sessionId, inputs, startPosition)` (satu insert untuk banyak baris), `updateCriterion(id, patch)` (hanya kolom yang dikirim), `deleteCriteriaMany(ids)` (`.in('id', ids)`) |
-| `alternatives.js` | `createAlternative(sessionId, input, position)`, `createAlternativesMany(sessionId, inputs, startPosition)`, `updateAlternative(id, patch)`, `deleteAlternativesMany(ids)` |
+| `criteria.js` | `createCriteriaMany(sessionId, inputs, startPosition)` (satu insert untuk satu atau banyak baris), `updateCriterion(id, patch)` (hanya kolom yang dikirim), `deleteCriteriaMany(ids)` (`.in('id', ids)`) |
+| `alternatives.js` | `createAlternativesMany(sessionId, inputs, startPosition)`, `updateAlternative(id, patch)`, `deleteAlternativesMany(ids)` |
 | `assessments.js` | `saveCell({ sessionId, alternativeId, criterionId, value })` (value null → hapus baris, selain itu upsert `onConflict: 'alternative_id,criterion_id'`), `upsertCells(rows)` |
 | `comparisons.js` | `saveComparisons(sessionId, items)`: upsert `onConflict: 'row_criterion_id,col_criterion_id'` untuk seluruh pasangan |
 | `preset.js` | `validateDataset(dataset)`, `loadPreset(sessionId, dataset)` (Bagian 6.2) |
@@ -637,9 +637,14 @@ Judul tab browser: `<Judul Halaman> | Timbang`.
 5. Baris kosong dilewati. Alternatif yang sama muncul dua kali → error. Maksimal 1000 baris data.
 6. Error header: kolom `kode_alternatif` tidak ada, kolom kriteria hilang, kolom tidak dikenal.
 
-**Alur**: pilih file → `parseCsv` (fungsi murni di `src/lib/csv.js`, memakai papaparse) menghasilkan `{ rows, errors, summary }` → Dialog Pratinjau → **Terapkan** hanya bisa ditekan jika tidak ada error → buat alternatif baru (position berurutan) → `upsertCells` → invalidate → toast. Jika langkah upsert gagal setelah alternatif baru dibuat, tampilkan error dan biarkan alternatif tersebut (pengguna bisa mengimpor ulang).
+**Alur**: pilih file → `parseCsv` (fungsi murni di `src/lib/csv.js`, memakai papaparse) menghasilkan `{ rows, errors, summary }` → Dialog Pratinjau → **Terapkan** hanya bisa ditekan jika tidak ada error → buat alternatif baru dengan `createAlternativesMany` (position berurutan) → `upsertCells` → invalidate → toast. Jika langkah upsert gagal setelah alternatif baru dibuat, tampilkan error dan biarkan alternatif tersebut (pengguna bisa mengimpor ulang).
 
 Fungsi murni di `csv.js`: `detectDelimiter(headerLine)`, `parseCsvNumber(text, delimiter)`, `parseCsv(text, context)`, `buildCsv(rows, criteria, { withValues })`, `slugify(name)`. Pengunduhan file (Blob) dilakukan di komponen halaman.
+
+**CSV Kriteria dan Alternatif** (keputusan pengguna 2026-12-14, dikerjakan di Prompt 10 bersama CSV matriks, detail di spec 08)
+- Halaman Kriteria dan Alternatif masing-masing punya Impor CSV (dengan pratinjau) dan Unduh template. Format tulis dan baca sama dengan CSV matriks.
+- Header Kriteria: `kode;nama;satuan;jenis;deskripsi`. Header Alternatif: `kode;nama;deskripsi`.
+- Kode sudah ada di session → data diperbarui. Kode belum ada → dibuat baru. Kode kosong → kode otomatis `nextCode`. Pratinjau menandai Baru/Diperbarui dan validasi mengikuti spec 06 (kriteria total maksimal 10).
 
 ---
 
@@ -679,15 +684,15 @@ Tampilan mengikuti `DESIGN.md`. Bagian ini mengatur **isi**. Semua teks UI berba
 
 ### 12.4 Kriteria
 - Indikator "{n} kriteria · minimal 3, maksimal 10".
-- Tabel: checkbox, kode, nama, satuan, jenis (badge Benefit/Cost), deskripsi (dipotong, tooltip untuk teks lengkap), ikon hapus.
+- Tabel: checkbox, kode, nama, satuan, jenis (Select Benefit/Cost), deskripsi (dipotong, tooltip untuk teks lengkap), ikon hapus.
 - **Edit inline** (`InlineEditCell`): klik sel kode, nama, satuan, atau deskripsi → input. Enter atau blur menyimpan, Escape membatalkan. Error validasi atau database tampil di bawah sel. Jenis berupa Select yang langsung tersimpan saat diganti.
-- **Baris tambah inline** di bawah tabel: kode (terisi otomatis `C{angka terbesar + 1}` lewat `nextCode(prefix, codes)` di `src/lib/utils.js`, dipakai juga oleh Alternatif dan impor CSV), nama, satuan, jenis (default Benefit), deskripsi. Enter atau tombol "Tambah" menyimpan, baris kosong lagi dengan kode berikutnya. Pada 10 kriteria baris diganti keterangan "Batas 10 kriteria sudah tercapai."
-- **Tambah banyak** (`BulkAddDialog`): textarea satu baris per kriteria, format `Nama` atau `Kode;Nama;Satuan;Jenis` (pemisah titik koma atau tab), diparse `src/lib/bulkText.js`, pratinjau status tiap baris, simpan sekaligus hanya jika tanpa error.
+- **Baris input** (`DraftRows`): tombol "Tambah kriteria" di header memunculkan baris input di bawah tabel (sebelumnya tidak ada baris input). Kode terisi otomatis `C{angka terbesar + 1}` lewat `nextCode(prefix, codes)` di `src/lib/utils.js` (dipakai juga oleh Alternatif dan impor CSV). Tiap baris punya ikon tambah baris dan hapus baris. "Simpan {n} kriteria" memvalidasi semua baris lalu menyimpannya dalam satu request. Total kriteria + baris input maksimal 10.
+- **Impor CSV** kriteria: lihat Bagian 11 dan spec 08 (Prompt 10).
 - **Hapus**: ikon per baris atau checkbox + "Hapus terpilih". ConfirmDialog memperingatkan nilai matriks dan perbandingan AHP terkait ikut terhapus.
 
 ### 12.5 Alternatif
 - Indikator "{n} alternatif · minimal 2". Input cari (kode/nama). Tabel: checkbox, kode, nama, deskripsi, ikon hapus.
-- Edit inline, baris tambah inline (kode otomatis `A{angka terbesar + 1}`), tambah banyak (format `Nama` atau `Kode;Nama;Deskripsi`), dan hapus satu atau banyak, sama dengan Kriteria. Hapus memperingatkan nilai matriks ikut terhapus.
+- Edit inline, baris input "Tambah alternatif" (kode otomatis `A{angka terbesar + 1}`, tanpa batas jumlah), impor CSV (spec 08), dan hapus satu atau banyak, sama dengan Kriteria. Hapus memperingatkan nilai matriks ikut terhapus.
 
 ### 12.6 Matriks Penilaian
 - Progres "{terisi} / {total} sel terisi" + bar.
@@ -849,7 +854,7 @@ Catatan: spec versi sebelumnya salah menulis peringkat kasus ini. Nilai di atas 
 - `e2e/helpers.js`: `snap(page, testName, label)` menyimpan screenshot full page ke `e2e/screenshots/<testName>/<NN>-<label>.png` (NN bertambah otomatis). `cleanupE2eSessions()` menghapus semua session dengan nama berawalan `E2E ` lewat supabase-js (dipanggil `beforeAll` dan `afterAll`).
 - Pakai locator berbasis role/label/teks. `data-testid` hanya untuk: `ahp-cr`, `matrix-progress`, `cell-<kodeAlt>-<kodeKrit>`, `rank-row-<peringkat>`.
 - **`flow.spec.js`** (alur demo): Dashboard kosong → buat session `E2E Demo <timestamp>` dengan centang preset (tetap di Manajemen Session, session langsung aktif karena sebelumnya kosong) → buka Dashboard lewat sidebar, Peringkat 1 Kab. Brebes → Kriteria 5 baris, C5 Cost → Alternatif 35, cari "Pekalongan" tersisa 2 → Matriks "175 / 175 sel terisi" → AHP: CR `0,0153`, status Konsisten, klik bobot C3 membuka modal berisi `0,4162` → TOPSIS Langkah 7: V Brebes `0,9787`, hover menampilkan tooltip rumus, klik membuka modal → Ranking: baris 1 Kab. Brebes, baris 35 Kota Salatiga `0,0743`. Screenshot di setiap langkah.
-- **`gating.spec.js`**: buat session `E2E Gating <timestamp>` kosong → Matriks dan TOPSIS terkunci → tambah 3 kriteria dan 2 alternatif lewat baris tambah inline → isi 6 sel lewat edit langsung → simpan AHP semua `1` → TOPSIS terbuka → ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR → kembalikan semua `1` → terbuka lagi. Screenshot di setiap langkah.
+- **`gating.spec.js`**: buat session `E2E Gating <timestamp>` kosong → Matriks dan TOPSIS terkunci → tambah 3 kriteria dan 2 alternatif lewat baris input (tombol Tambah kriteria/alternatif) → isi 6 sel lewat edit langsung → simpan AHP semua `1` → TOPSIS terbuka → ubah AHP menjadi siklik (`9`, `1/9`, `9`) → TOPSIS terkunci dengan pesan CR → kembalikan semua `1` → terbuka lagi. Screenshot di setiap langkah.
 - Jika tes gagal: perbaiki **kode aplikasi**, bukan tes. Tes hanya boleh diubah jika bertentangan dengan spec, dan itu harus ditanyakan dulu.
 
 ---

@@ -1,14 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
-import { ListPlus } from 'lucide-react'
-import { useState } from 'react'
+import { Plus } from 'lucide-react'
 import { toast } from 'sonner'
-import {
-  createCriteriaMany,
-  createCriterion,
-  deleteCriteriaMany,
-  updateCriterion,
-} from '@/api/criteria'
-import { BulkAddDialog } from '@/components/common/BulkAddDialog'
+import { createCriteriaMany, deleteCriteriaMany, updateCriterion } from '@/api/criteria'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SectionCard } from '@/components/common/SectionCard'
@@ -19,31 +12,20 @@ import { Button } from '@/components/ui/button'
 import { useActiveSession } from '@/hooks/useActiveSession'
 import { useDialogTarget } from '@/hooks/useDialogTarget'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { useDraftRows } from '@/hooks/useDraftRows'
 import { useRefreshSession } from '@/hooks/useRefreshSession'
 import { useRowSelection } from '@/hooks/useRowSelection'
 import { useWorkflow } from '@/hooks/useWorkflow'
-import { parseBulkCriteria } from '@/lib/bulkText'
 import { fmtRaw } from '@/lib/format'
 import { nextCode, nextPosition } from '@/lib/utils'
-import { MAX_CRITERIA } from '@/lib/validation'
+import { MAX_CRITERIA, draftErrors } from '@/lib/validation'
 import { CriteriaTable } from '@/pages/criteria/CriteriaTable'
-
-const BULK_COLUMNS = [
-  { key: 'code', label: 'Kode' },
-  { key: 'name', label: 'Nama' },
-  { key: 'unit', label: 'Satuan' },
-  { key: 'type', label: 'Jenis' },
-]
 
 function useCriterionMutations() {
   const { activeSessionId } = useActiveSession()
   const refresh = useRefreshSession()
   const refreshWithCounts = () => refresh({ withCounts: true })
 
-  const create = useMutation({
-    mutationFn: ({ input, position }) => createCriterion(activeSessionId, input, position),
-    onSuccess: refreshWithCounts,
-  })
   const createMany = useMutation({
     mutationFn: ({ inputs, startPosition }) =>
       createCriteriaMany(activeSessionId, inputs, startPosition),
@@ -59,7 +41,7 @@ function useCriterionMutations() {
     onError: (error) => toast.error(error.message),
   })
 
-  return { create, createMany, update, remove }
+  return { createMany, update, remove }
 }
 
 function deleteTitle(targets) {
@@ -73,20 +55,24 @@ export function CriteriaPage() {
   const { bundle, status } = useWorkflow()
   const mutations = useCriterionMutations()
   const deleteDialog = useDialogTarget()
-  const [bulkOpen, setBulkOpen] = useState(false)
 
   const criteria = bundle?.criteria ?? []
-  const isFull = criteria.length >= MAX_CRITERIA
   const selection = useRowSelection(criteria.map((criterion) => criterion.id))
+  const drafts = useDraftRows((rows) => ({
+    code: nextCode('C', [
+      ...criteria.map((criterion) => criterion.code),
+      ...rows.map((row) => row.values.code),
+    ]),
+    name: '',
+    unit: '',
+    type: 'benefit',
+    description: '',
+  }))
+  const canAdd = criteria.length + drafts.rows.length < MAX_CRITERIA
 
-  async function handleAdd(input) {
-    await mutations.create.mutateAsync({ input, position: nextPosition(criteria) })
-  }
-
-  async function handleBulkSave(inputs) {
+  async function handleSaveDrafts(inputs) {
     await mutations.createMany.mutateAsync({ inputs, startPosition: nextPosition(criteria) })
     toast.success(`${fmtRaw(inputs.length)} kriteria ditambahkan.`)
-    setBulkOpen(false)
   }
 
   function handleUpdate(id, patch) {
@@ -117,10 +103,17 @@ export function CriteriaPage() {
         description="Atur kriteria penilaian beserta jenisnya."
         actions={
           bundle && (
-            <Button variant="outline" disabled={isFull} onClick={() => setBulkOpen(true)}>
-              <ListPlus />
-              Tambah banyak
-            </Button>
+            <>
+              {!canAdd && (
+                <span className="text-small text-muted-foreground">
+                  Batas 10 kriteria sudah tercapai.
+                </span>
+              )}
+              <Button disabled={!canAdd} onClick={() => drafts.add()}>
+                <Plus />
+                Tambah kriteria
+              </Button>
+            </>
           )
         }
       />
@@ -141,30 +134,15 @@ export function CriteriaPage() {
             selection={selection}
             onUpdate={handleUpdate}
             onDelete={deleteDialog.show}
-            addRow={{
-              isFull,
-              nextCode: nextCode(
-                'C',
-                criteria.map((criterion) => criterion.code),
-              ),
-              onSubmit: handleAdd,
+            draftRows={{
+              drafts,
+              canAdd,
+              validate: (values) => draftErrors(values, criteria),
+              onSave: handleSaveDrafts,
             }}
           />
         </SectionCard>
       </StageGate>
-
-      <BulkAddDialog
-        open={bulkOpen}
-        onOpenChange={setBulkOpen}
-        title="Tambah banyak kriteria"
-        description="Tempel daftar, satu baris untuk satu kriteria."
-        formatHint="Nama saja, atau Kode;Nama;Satuan;Jenis. Pemisah boleh titik koma atau tab."
-        placeholder={'Jumlah penduduk miskin\nC2;Persentase penduduk miskin;Persen;benefit'}
-        columns={BULK_COLUMNS}
-        itemLabel="kriteria"
-        parse={(text) => parseBulkCriteria(text, criteria)}
-        onSave={handleBulkSave}
-      />
 
       <ConfirmDialog
         open={deleteDialog.open}

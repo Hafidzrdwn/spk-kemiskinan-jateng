@@ -4,16 +4,6 @@ import { throwIfError } from '@/api/errors'
 
 const ALTERNATIVE_COLUMNS = 'id, session_id, code, name, description, position'
 
-export async function createAlternative(sessionId, input, position) {
-  const { data, error } = await supabase
-    .from('alternatives')
-    .insert({ ...cleanRow(input), session_id: sessionId, position })
-    .select(ALTERNATIVE_COLUMNS)
-    .single()
-  throwIfError(error)
-  return data
-}
-
 export async function createAlternativesMany(sessionId, inputs, startPosition) {
   const rows = inputs.map((input, index) => ({
     ...cleanRow(input),
